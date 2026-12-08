@@ -46,6 +46,10 @@
   .btn-nav{padding:9px 18px;border:1px solid var(--ink);border-radius:9px;font-size:13.5px;transition:.2s;background:var(--ink);color:#fff}
   .btn-nav:hover{background:var(--accent);border-color:var(--accent)}
   .menu-toggle{display:none;background:none;border:0;color:var(--ink);cursor:pointer}
+  .nav-actions{display:flex;align-items:center;gap:12px}
+  .lang-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);padding:8px 12px;border-radius:9px;font-size:12.5px;font-weight:650;cursor:pointer;transition:.2s;line-height:1}
+  .lang-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .lang-toggle .globe{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
   /* progress */
   #progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;z-index:60;transition:width .1s linear}
@@ -195,18 +199,24 @@
 
 <header id="header">
   <nav class="nav">
-    <a href="#top" class="brand"><span class="mark">叶</span><span>叶中盛</span></a>
+    <a href="#top" class="brand"><span class="mark">叶</span><span data-i18n="nav.brand">叶中盛</span></a>
     <div class="nav-links" id="navLinks">
-      <a href="#about">关于</a>
-      <a href="#stats">数据</a>
-      <a href="#experience">经历</a>
-      <a href="#skills">技能</a>
-      <a href="#contact">联系</a>
+      <a href="#about" data-i18n="nav.about">关于</a>
+      <a href="#stats" data-i18n="nav.stats">数据</a>
+      <a href="#experience" data-i18n="nav.experience">经历</a>
+      <a href="#skills" data-i18n="nav.skills">技能</a>
+      <a href="#contact" data-i18n="nav.contact">联系</a>
     </div>
-    <a href="#contact" class="btn-nav">联系我 →</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="菜单">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" title="Switch language" aria-label="Switch language">
+        <svg class="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+        <span id="langLabel">EN</span>
+      </button>
+      <a href="#contact" class="btn-nav" data-i18n="nav.cta">联系我 →</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
   </nav>
 </header>
 
@@ -215,15 +225,15 @@
   <div class="hero wrap">
     <div class="hero-grid">
       <div>
-        <div class="badge"><span class="dot"></span>AI 项目经理 · 大模型应用与 AI 基础设施</div>
-        <h1>叶中盛</h1>
-        <div class="role">AI 项目经理 <span style="color:var(--ink-3)">/</span> <span class="grad-txt">大模型应用与 AI 基础设施</span></div>
-        <p class="intro">
+        <div class="badge"><span class="dot"></span><span data-i18n="hero.badge">AI 项目经理 · 大模型应用与 AI 基础设施</span></div>
+        <h1 data-i18n="hero.name">叶中盛</h1>
+        <div class="role" data-i18n="hero.role">AI 项目经理 <span style="color:var(--ink-3)">/</span> <span class="grad-txt">大模型应用与 AI 基础设施</span></div>
+        <p class="intro" data-i18n="hero.intro">
           中国人民大学统计学 + 经济学双学士，<b>6 年+ AI 与金融科技项目经验</b>（华为 3 年、广发银行总行 2 年 8 个月）。从操作系统内核、底层驱动一线开发成长为项目经理，可独立带领 <b>40–50 人团队</b>完成从设计、开发、部署到运维的全流程，擅长从 0 到 1 定义高价值 AI 智能体应用场景。
         </p>
         <div class="cta-row">
-          <a href="#experience" class="btn btn-primary">探索我的经历 <span class="arrow">→</span></a>
-          <a href="#contact" class="btn btn-ghost">联系我 <span class="arrow">↗</span></a>
+          <a href="#experience" class="btn btn-primary"><span data-i18n="hero.cta1">探索我的经历</span> <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn-ghost"><span data-i18n="hero.cta2">联系我</span> <span class="arrow">↗</span></a>
         </div>
       </div>
       <div>
@@ -232,7 +242,7 @@
             <div class="avatar"><img src="photo.jpg" alt="叶中盛"></div>
           </div>
         </div>
-        <div class="cap"><b>叶中盛</b> · AI 项目经理 / 大模型应用</div>
+        <div class="cap" data-i18n="hero.cap"><b>叶中盛</b> · AI 项目经理 / 大模型应用</div>
       </div>
     </div>
   </div>
@@ -241,16 +251,16 @@
   <section id="stats" class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">By the numbers</div>
-      <h2>核心数据指标</h2>
-      <p>用可量化的结果说话 —— 从团队规模、项目经验到业务价值，每一份投入都有清晰的回响。</p>
+      <h2 data-i18n="stats.title">核心数据指标</h2>
+      <p data-i18n="stats.desc">用可量化的结果说话 —— 从团队规模、项目经验到业务价值，每一份投入都有清晰的回响。</p>
     </div>
     <div class="stats">
-      <div class="stat reveal"><div class="num">40–50<span class="unit">人</span></div><div class="lbl">独立带领团队规模</div><div class="desc">贯通设计—开发—部署—运维全流程，从 0 到 1 定义高价值 AI 智能体场景</div></div>
-      <div class="stat reveal"><div class="num">6<span class="unit">年+</span></div><div class="lbl">AI 与金融科技经验</div><div class="desc">华为 3 年、广发银行总行 2 年 8 个月，由一线开发升任项目经理</div></div>
-      <div class="stat reveal"><div class="num">千万<span class="unit">级</span></div><div class="lbl">降本增效价值</div><div class="desc">推荐系统替代人工推销团队节约的人力与风控成本，点对点智能营销</div></div>
-      <div class="stat reveal"><div class="num">百万<span class="unit">级</span></div><div class="lbl">客户服务规模</div><div class="desc">智能审查核准系统支撑规模，AI 核验校准达毫秒级高并发响应</div></div>
-      <div class="stat reveal"><div class="num">10<span class="unit">+</span></div><div class="lbl">头部客户</div><div class="desc">政府、国企、运营商、金融（中国移动、中国联通、中国银行等）及全球客户</div></div>
-      <div class="stat reveal"><div class="num">624<span class="unit">分</span></div><div class="lbl">大学英语六级</div><div class="desc">高考全省前 50、物理满分；获新加坡政府 50 万元全额奖学金</div></div>
+      <div class="stat reveal"><div class="num" data-i18n="stat1.num">40–50<span class="unit">人</span></div><div class="lbl" data-i18n="stat1.lbl">独立带领团队规模</div><div class="desc" data-i18n="stat1.desc">贯通设计—开发—部署—运维全流程，从 0 到 1 定义高价值 AI 智能体场景</div></div>
+      <div class="stat reveal"><div class="num" data-i18n="stat2.num">6<span class="unit">年+</span></div><div class="lbl" data-i18n="stat2.lbl">AI 与金融科技经验</div><div class="desc" data-i18n="stat2.desc">华为 3 年、广发银行总行 2 年 8 个月，由一线开发升任项目经理</div></div>
+      <div class="stat reveal"><div class="num" data-i18n="stat3.num">千万<span class="unit">级</span></div><div class="lbl" data-i18n="stat3.lbl">降本增效价值</div><div class="desc" data-i18n="stat3.desc">推荐系统替代人工推销团队节约的人力与风控成本，点对点智能营销</div></div>
+      <div class="stat reveal"><div class="num" data-i18n="stat4.num">百万<span class="unit">级</span></div><div class="lbl" data-i18n="stat4.lbl">客户服务规模</div><div class="desc" data-i18n="stat4.desc">智能审查核准系统支撑规模，AI 核验校准达毫秒级高并发响应</div></div>
+      <div class="stat reveal"><div class="num" data-i18n="stat5.num">10<span class="unit">+</span></div><div class="lbl" data-i18n="stat5.lbl">头部客户</div><div class="desc" data-i18n="stat5.desc">政府、国企、运营商、金融（中国移动、中国联通、中国银行等）及全球客户</div></div>
+      <div class="stat reveal"><div class="num" data-i18n="stat6.num">624<span class="unit">分</span></div><div class="lbl" data-i18n="stat6.lbl">大学英语六级</div><div class="desc" data-i18n="stat6.desc">高考全省前 50、物理满分；获新加坡政府 50 万元全额奖学金</div></div>
     </div>
   </section>
 
@@ -258,16 +268,16 @@
   <section id="about" class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">What I bring</div>
-      <h2>个人优势</h2>
-      <p>复合学科背景、全流程管理与工程落地能力，让我能从数据视角定义业务问题，并给出可交付的技术方案。</p>
+      <h2 data-i18n="about.title">个人优势</h2>
+      <p data-i18n="about.desc">复合学科背景、全流程管理与工程落地能力，让我能从数据视角定义业务问题，并给出可交付的技术方案。</p>
     </div>
     <div class="strengths">
-      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><h3>复合学科背景</h3><p>中国人民大学统计学 + 经济学双学士，兼具统计建模、机器学习理论与工程落地能力，持有 SOA 北美精算师资格证书。</p></div></div>
-      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><div><h3>全流程项目管理</h3><p>由操作系统内核、底层驱动、云服务一线开发升任项目经理，可独立带 40–50 人团队完成设计、开发、部署到运维全流程。</p></div></div>
-      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><div><h3>跨端跨行业协同</h3><p>手机、电脑、汽车等跨部门、跨企业协同实施经验；客户覆盖政府与国企，含中国移动、中国联通、中国银行等头部企业。</p></div></div>
-      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><h3>全球沟通与需求产品化</h3><p>与全球客户沟通与需求分析，擅长把业务需求转化为产品化方案并在商业场景落地，支撑华为云价值创造与变现。</p></div></div>
-      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><div><h3>执行力与投入度</h3><p>工作积极、执行力强，可承受长期高强度投入；熟悉分布式计算、微服务治理与 Redis、MQ 等开源组件框架。</p></div></div>
-      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div><div><h3>数据驱动的决策</h3><p>以专业方法开展大数据分析与用户研究，分解人因体验需求，找到最佳体验阈值并推动落地，用数据支撑设计与决策。</p></div></div>
+      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><h3 data-i18n="about.s1.title">复合学科背景</h3><p data-i18n="about.s1.desc">中国人民大学统计学 + 经济学双学士，兼具统计建模、机器学习理论与工程落地能力，持有 SOA 北美精算师资格证书。</p></div></div>
+      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><div><h3 data-i18n="about.s2.title">全流程项目管理</h3><p data-i18n="about.s2.desc">由操作系统内核、底层驱动、云服务一线开发升任项目经理，可独立带 40–50 人团队完成设计、开发、部署到运维全流程。</p></div></div>
+      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div><div><h3 data-i18n="about.s3.title">跨端跨行业协同</h3><p data-i18n="about.s3.desc">手机、电脑、汽车等跨部门、跨企业协同实施经验；客户覆盖政府与国企，含中国移动、中国联通、中国银行等头部企业。</p></div></div>
+      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><h3 data-i18n="about.s4.title">全球沟通与需求产品化</h3><p data-i18n="about.s4.desc">与全球客户沟通与需求分析，擅长把业务需求转化为产品化方案并在商业场景落地，支撑华为云价值创造与变现。</p></div></div>
+      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><div><h3 data-i18n="about.s5.title">执行力与投入度</h3><p data-i18n="about.s5.desc">工作积极、执行力强，可承受长期高强度投入；熟悉分布式计算、微服务治理与 Redis、MQ 等开源组件框架。</p></div></div>
+      <div class="strength reveal"><div class="s-ico"><svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div><div><h3 data-i18n="about.s6.title">数据驱动的决策</h3><p data-i18n="about.s6.desc">以专业方法开展大数据分析与用户研究，分解人因体验需求，找到最佳体验阈值并推动落地，用数据支撑设计与决策。</p></div></div>
     </div>
   </section>
 
@@ -275,41 +285,41 @@
   <section id="experience" class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">Career path</div>
-      <h2>工作经历</h2>
-      <p>从科研机构到金融科技，再到华为 AI 核心业务，持续在复杂场景中创造可衡量的价值。</p>
+      <h2 data-i18n="exp.title">工作经历</h2>
+      <p data-i18n="exp.desc">从科研机构到金融科技，再到华为 AI 核心业务，持续在复杂场景中创造可衡量的价值。</p>
     </div>
     <div class="timeline">
       <div class="job reveal">
-        <div class="top"><div><h3>华为技术有限公司</h3><div class="org">项目经理 · 大模型应用与 AI 基础设施</div></div><span class="date">2023.04 – 至今</span></div>
+        <div class="top"><div><h3 data-i18n="exp.j1.company">华为技术有限公司</h3><div class="org" data-i18n="exp.j1.role">项目经理 · 大模型应用与 AI 基础设施</div></div><span class="date" data-i18n="exp.j1.date">2023.04 – 至今</span></div>
         <ul>
-          <li><b>AI 智能体架构与核心开发：</b>负责架构设计与核心代码，打造具备任务规划、记忆存储、工具调用三大能力的智能体应用，持续提升"智商"与"情商"。</li>
-          <li><b>大模型集成与 Prompt 工程：</b>深度调用 DeepSeek、OpenAI 等主流大模型 API，落地并优化 RAG、多轮对话管理、插件机制，降低幻觉、保障数据准确性。</li>
-          <li><b>AI 基础设施与运维：</b>负责容器化打包与云部署（Docker / Linux）、性能基准测试与瓶颈分析、本地大模型部署与算力规划，调试 NVIDIA 硬件与 CUDA 驱动。</li>
-          <li><b>鸿蒙操作系统开发：</b>使用 Java / C++ / ArkTS 完成鸿蒙—安卓双框架应用开发（浏览器、文件管理器、图库等），具备内核、驱动、渲染内核多年深入经验。</li>
-          <li><b>项目统筹与团队运营：</b>独立带领 40–50 人团队，与产品、后端、算法团队紧密配合拆解复杂需求、输出技术方案并推动高质量交付。</li>
+          <li data-i18n="exp.j1.l1"><b>AI 智能体架构与核心开发：</b>负责架构设计与核心代码，打造具备任务规划、记忆存储、工具调用三大能力的智能体应用，持续提升"智商"与"情商"。</li>
+          <li data-i18n="exp.j1.l2"><b>大模型集成与 Prompt 工程：</b>深度调用 DeepSeek、OpenAI 等主流大模型 API，落地并优化 RAG、多轮对话管理、插件机制，降低幻觉、保障数据准确性。</li>
+          <li data-i18n="exp.j1.l3"><b>AI 基础设施与运维：</b>负责容器化打包与云部署（Docker / Linux）、性能基准测试与瓶颈分析、本地大模型部署与算力规划，调试 NVIDIA 硬件与 CUDA 驱动。</li>
+          <li data-i18n="exp.j1.l4"><b>鸿蒙操作系统开发：</b>使用 Java / C++ / ArkTS 完成鸿蒙—安卓双框架应用开发（浏览器、文件管理器、图库等），具备内核、驱动、渲染内核多年深入经验。</li>
+          <li data-i18n="exp.j1.l5"><b>项目统筹与团队运营：</b>独立带领 40–50 人团队，与产品、后端、算法团队紧密配合拆解复杂需求、输出技术方案并推动高质量交付。</li>
         </ul>
       </div>
       <div class="job reveal">
-        <div class="top"><div><h3>广发银行总行</h3><div class="org">项目主管 · 资产管理部 高级主任</div></div><span class="date">2020.08 – 2023.04</span></div>
+        <div class="top"><div><h3 data-i18n="exp.j2.company">广发银行总行</h3><div class="org" data-i18n="exp.j2.role">项目主管 · 资产管理部 高级主任</div></div><span class="date" data-i18n="exp.j2.date">2020.08 – 2023.04</span></div>
         <ul>
-          <li><b>推荐系统与智能风控：</b>基于行为序列、文本、图片多源数据研发风险识别神经网络组合，落地异常检测、图神经网络、用户行为建模等前沿算法。</li>
-          <li><b>降本增效（千万级）：</b>利用分布式 GPU 计算生成产品列表，替代人工推销团队开展点对点营销，降低千万级人力与风控成本。</li>
-          <li><b>OCR 与计算机视觉：</b>主导人脸识别、OCR、缺陷检测项目完整开发部署，运用 TensorFlow、Paddle、PyTorch、YOLO 与 OpenCV / Halcon。</li>
-          <li><b>智能审查核准系统：</b>建成支撑百万级客户、高并发毫秒级响应的系统，以 AI 替代人工完成客户资料核验校准。</li>
-          <li><b>企业级数据仓库建设：</b>基于 Presto、Spark 搭建数仓体系，负责核心业务模块数仓构建、数据模型设计、ETL 实施与 BI 门户系统。</li>
+          <li data-i18n="exp.j2.l1"><b>推荐系统与智能风控：</b>基于行为序列、文本、图片多源数据研发风险识别神经网络组合，落地异常检测、图神经网络、用户行为建模等前沿算法。</li>
+          <li data-i18n="exp.j2.l2"><b>降本增效（千万级）：</b>利用分布式 GPU 计算生成产品列表，替代人工推销团队开展点对点营销，降低千万级人力与风控成本。</li>
+          <li data-i18n="exp.j2.l3"><b>OCR 与计算机视觉：</b>主导人脸识别、OCR、缺陷检测项目完整开发部署，运用 TensorFlow、Paddle、PyTorch、YOLO 与 OpenCV / Halcon。</li>
+          <li data-i18n="exp.j2.l4"><b>智能审查核准系统：</b>建成支撑百万级客户、高并发毫秒级响应的系统，以 AI 替代人工完成客户资料核验校准。</li>
+          <li data-i18n="exp.j2.l5"><b>企业级数据仓库建设：</b>基于 Presto、Spark 搭建数仓体系，负责核心业务模块数仓构建、数据模型设计、ETL 实施与 BI 门户系统。</li>
         </ul>
       </div>
       <div class="job reveal">
-        <div class="top"><div><h3>神州数码（中国）有限公司</h3><div class="org">数据开发（实习）</div></div><span class="date">2019.06 – 2020.01</span></div>
+        <div class="top"><div><h3 data-i18n="exp.j3.company">神州数码（中国）有限公司</h3><div class="org" data-i18n="exp.j3.role">数据开发（实习）</div></div><span class="date" data-i18n="exp.j3.date">2019.06 – 2020.01</span></div>
         <ul>
-          <li><b>医学影像算法：</b>基于卷积神经网络对 CT / MRI 影像实现组织器官识别与分离，负责肺部可疑瘤影识别算法设计。</li>
-          <li><b>算法工程化：</b>参与人脸识别、活体检测、OCR、图像识别与视频生成等算法工程化落地，撰写视觉方向专利与论文。</li>
+          <li data-i18n="exp.j3.l1"><b>医学影像算法：</b>基于卷积神经网络对 CT / MRI 影像实现组织器官识别与分离，负责肺部可疑瘤影识别算法设计。</li>
+          <li data-i18n="exp.j3.l2"><b>算法工程化：</b>参与人脸识别、活体检测、OCR、图像识别与视频生成等算法工程化落地，撰写视觉方向专利与论文。</li>
         </ul>
       </div>
       <div class="job reveal">
-        <div class="top"><div><h3>中国科学院信息工程研究所</h3><div class="org">科研人员（实习）</div></div><span class="date">2018.12 – 2019.06</span></div>
+        <div class="top"><div><h3 data-i18n="exp.j4.company">中国科学院信息工程研究所</h3><div class="org" data-i18n="exp.j4.role">科研人员（实习）</div></div><span class="date" data-i18n="exp.j4.date">2018.12 – 2019.06</span></div>
         <ul>
-          <li><b>统计与国民经济核算研究：</b>利用大数据与机器学习方法统计分析全国各省市人口结构与经济发展，参与国民经济核算工作，为政府决策提供参考。</li>
+          <li data-i18n="exp.j4.l1"><b>统计与国民经济核算研究：</b>利用大数据与机器学习方法统计分析全国各省市人口结构与经济发展，参与国民经济核算工作，为政府决策提供参考。</li>
         </ul>
       </div>
     </div>
@@ -319,18 +329,18 @@
   <section id="skills" class="wrap">
     <div class="sec-head reveal">
       <div class="eyebrow">Toolkit</div>
-      <h2>专业技能</h2>
-      <p>横跨 AI 大模型、大数据、工程开发与系统运维的完整技术栈，支撑从算法研究到生产落地的全链路交付。</p>
+      <h2 data-i18n="skills.title">专业技能</h2>
+      <p data-i18n="skills.desc">横跨 AI 大模型、大数据、工程开发与系统运维的完整技术栈，支撑从算法研究到生产落地的全链路交付。</p>
     </div>
     <div class="skill-cols">
-      <div class="skill-card reveal"><h3><span class="bar"></span>编程语言</h3><div class="tags"><span class="tag">Java</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">C</span><span class="tag">Scala</span><span class="tag">ArkTS</span></div></div>
-      <div class="skill-card reveal"><h3><span class="bar"></span>AI 与大模型</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Paddle</span><span class="tag">MXNet</span><span class="tag">Keras</span><span class="tag">RAG</span><span class="tag">Agent 架构</span><span class="tag">Prompt 工程</span><span class="tag">多轮对话</span><span class="tag">大模型 API 集成</span><span class="tag">本地化部署</span><span class="tag">算力规划</span></div></div>
-      <div class="skill-card reveal"><h3><span class="bar"></span>大数据组件</h3><div class="tags"><span class="tag">HDFS</span><span class="tag">Hive</span><span class="tag">HBase</span><span class="tag">Spark</span><span class="tag">Kafka</span><span class="tag">Redis</span><span class="tag">MQ</span><span class="tag">Presto</span></div></div>
-      <div class="skill-card reveal"><h3><span class="bar"></span>开发框架与数据库</h3><div class="tags"><span class="tag">Spring Boot</span><span class="tag">MyBatis</span><span class="tag">Vue</span><span class="tag">MySQL</span><span class="tag">Oracle</span><span class="tag">SQL Server</span><span class="tag">数据库优化</span></div></div>
-      <div class="skill-card reveal"><h3><span class="bar"></span>数据分析</h3><div class="tags"><span class="tag">SPSS</span><span class="tag">Stata</span><span class="tag">MATLAB</span><span class="tag">EViews</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">多元统计</span><span class="tag">风控建模</span></div></div>
-      <div class="skill-card reveal"><h3><span class="bar"></span>系统与运维</h3><div class="tags"><span class="tag">Linux</span><span class="tag">鸿蒙 OS</span><span class="tag">Docker</span><span class="tag">华为云</span><span class="tag">NVIDIA</span><span class="tag">CUDA</span><span class="tag">微服务治理</span></div></div>
-      <div class="skill-card reveal"><h3><span class="bar"></span>视觉算法</h3><div class="tags"><span class="tag">OpenCV</span><span class="tag">Halcon</span><span class="tag">YOLO</span><span class="tag">图像分割</span><span class="tag">图像检索</span><span class="tag">OCR</span><span class="tag">人脸识别</span><span class="tag">活体检测</span></div></div>
-      <div class="skill-card reveal"><h3><span class="bar"></span>工程方法</h3><div class="tags"><span class="tag">面向对象编程</span><span class="tag">系统设计</span><span class="tag">分布式计算</span><span class="tag">ETL</span><span class="tag">数据建模</span><span class="tag">性能优化</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c1"><span class="bar"></span>编程语言</h3><div class="tags"><span class="tag">Java</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">C</span><span class="tag">Scala</span><span class="tag">ArkTS</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c2"><span class="bar"></span>AI 与大模型</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Paddle</span><span class="tag">MXNet</span><span class="tag">Keras</span><span class="tag">RAG</span><span class="tag" data-i18n="tag.agent">Agent 架构</span><span class="tag" data-i18n="tag.prompt">Prompt 工程</span><span class="tag" data-i18n="tag.dialog">多轮对话</span><span class="tag" data-i18n="tag.llmapi">大模型 API 集成</span><span class="tag" data-i18n="tag.localdeploy">本地化部署</span><span class="tag" data-i18n="tag.compute">算力规划</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c3"><span class="bar"></span>大数据组件</h3><div class="tags"><span class="tag">HDFS</span><span class="tag">Hive</span><span class="tag">HBase</span><span class="tag">Spark</span><span class="tag">Kafka</span><span class="tag">Redis</span><span class="tag">MQ</span><span class="tag">Presto</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c4"><span class="bar"></span>开发框架与数据库</h3><div class="tags"><span class="tag">Spring Boot</span><span class="tag">MyBatis</span><span class="tag">Vue</span><span class="tag">MySQL</span><span class="tag">Oracle</span><span class="tag">SQL Server</span><span class="tag" data-i18n="tag.dbopt">数据库优化</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c5"><span class="bar"></span>数据分析</h3><div class="tags"><span class="tag">SPSS</span><span class="tag">Stata</span><span class="tag">MATLAB</span><span class="tag">EViews</span><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag" data-i18n="tag.multistat">多元统计</span><span class="tag" data-i18n="tag.riskmodel">风控建模</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c6"><span class="bar"></span>系统与运维</h3><div class="tags"><span class="tag">Linux</span><span class="tag" data-i18n="tag.harmony">鸿蒙 OS</span><span class="tag">Docker</span><span class="tag">华为云</span><span class="tag">NVIDIA</span><span class="tag">CUDA</span><span class="tag" data-i18n="tag.micro">微服务治理</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c7"><span class="bar"></span>视觉算法</h3><div class="tags"><span class="tag">OpenCV</span><span class="tag">Halcon</span><span class="tag">YOLO</span><span class="tag" data-i18n="tag.seg">图像分割</span><span class="tag" data-i18n="tag.retrieval">图像检索</span><span class="tag">OCR</span><span class="tag" data-i18n="tag.face">人脸识别</span><span class="tag" data-i18n="tag.liveness">活体检测</span></div></div>
+      <div class="skill-card reveal"><h3 data-i18n="skills.c8"><span class="bar"></span>工程方法</h3><div class="tags"><span class="tag" data-i18n="tag.oop">面向对象编程</span><span class="tag" data-i18n="tag.systemdesign">系统设计</span><span class="tag" data-i18n="tag.distributed">分布式计算</span><span class="tag">ETL</span><span class="tag" data-i18n="tag.datamodel">数据建模</span><span class="tag" data-i18n="tag.perf">性能优化</span></div></div>
     </div>
   </section>
 
@@ -338,18 +348,18 @@
   <section id="more" class="wrap">
     <div class="duo">
       <div class="box reveal">
-        <h3><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>教育背景</h3>
-        <div class="edu-school">中国人民大学</div>
-        <div class="edu-degree">统计学 &amp; 经济学 · 双学士学位</div>
+        <h3><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span data-i18n="edu.title">教育背景</span></h3>
+        <div class="edu-school" data-i18n="edu.school">中国人民大学</div>
+        <div class="edu-degree" data-i18n="edu.degree">统计学 &amp; 经济学 · 双学士学位</div>
         <div class="edu-meta">2016.08 – 2020.05</div>
-        <div class="courses">985 / 双一流重点大学 · 教育部专业排名第一学院 · 全日制统招、学信网可查<br><b>主修课程：</b>概率论与数理统计、金融学、精算模型、量子力学、操作系统、算法导论、机器学习、深度学习等</div>
+        <div class="courses" data-i18n="edu.courses">985 / 双一流重点大学 · 教育部专业排名第一学院 · 全日制统招、学信网可查<br><b>主修课程：</b>概率论与数理统计、金融学、精算模型、量子力学、操作系统、算法导论、机器学习、深度学习等</div>
       </div>
       <div class="box reveal">
-        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8 21l4-5 4 5M12 14v7"/></svg>证书与荣誉</h3>
-        <div class="honor"><div class="ic">◆</div><p><b>职业资格与语言：</b>SOA 北美精算师资格证书；大学英语六级 624 分</p></div>
-        <div class="honor"><div class="ic">◆</div><p><b>奖学金：</b>新加坡政府 50 万元全额奖学金；中国人民大学友邦精算奖学金</p></div>
-        <div class="honor"><div class="ic">◆</div><p><b>竞赛与实践：</b>大学生创新实验竞赛一等奖；社会实践杰出个人奖</p></div>
-        <div class="honor"><div class="ic">◆</div><p><b>升学考试：</b>高考全省前 50 名（物理满分）；中考全市第一名</p></div>
+        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8 21l4-5 4 5M12 14v7"/></svg><span data-i18n="edu.honors.title">证书与荣誉</span></h3>
+        <div class="honor"><div class="ic">◆</div><p data-i18n="edu.h1"><b>职业资格与语言：</b>SOA 北美精算师资格证书；大学英语六级 624 分</p></div>
+        <div class="honor"><div class="ic">◆</div><p data-i18n="edu.h2"><b>奖学金：</b>新加坡政府 50 万元全额奖学金；中国人民大学友邦精算奖学金</p></div>
+        <div class="honor"><div class="ic">◆</div><p data-i18n="edu.h3"><b>竞赛与实践：</b>大学生创新实验竞赛一等奖；社会实践杰出个人奖</p></div>
+        <div class="honor"><div class="ic">◆</div><p data-i18n="edu.h4"><b>升学考试：</b>高考全省前 50 名（物理满分）；中考全市第一名</p></div>
       </div>
     </div>
   </section>
@@ -357,10 +367,10 @@
   <!-- CONTACT -->
   <section id="contact" class="contact wrap">
     <div class="reveal">
-      <h2>让我们聊聊</h2>
-      <p>全日制学历可查，期待与你探讨 AI 智能体与大模型的更多可能，一起创造可量化的业务价值。</p>
+      <h2 data-i18n="contact.title">让我们聊聊</h2>
+      <p data-i18n="contact.desc">全日制学历可查，期待与你探讨 AI 智能体与大模型的更多可能，一起创造可量化的业务价值。</p>
       <div class="contact-info">
-        <a href="tel:18813061260" class="chip"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg>电话 / 微信：18813061260</a>
+        <a href="tel:18813061260" class="chip"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg><span data-i18n="contact.phone">电话 / 微信：18813061260</span></a>
         <a href="mailto:18813061260@163.com" class="chip"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>18813061260@163.com</a>
       </div>
     </div>
@@ -368,7 +378,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 <span>叶中盛</span> · AI 项目经理 / 大模型应用与 AI 基础设施 · 用心构建，持续精进</div>
+  <div class="wrap" data-i18n="footer.text">© 2026 <span>叶中盛</span> · AI 项目经理 / 大模型应用与 AI 基础设施 · 用心构建，持续精进</div>
 </footer>
 
 <script>
@@ -393,6 +403,37 @@
     });
   },{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ===== i18n 中英文切换 ===== */
+  const I18N_EN = {"nav.brand": "Ye Zhongsheng", "nav.about": "About", "nav.stats": "Numbers", "nav.experience": "Experience", "nav.skills": "Skills", "nav.contact": "Contact", "nav.cta": "Contact Me →", "hero.badge": "AI Project Manager · LLM Applications & AI Infrastructure", "hero.name": "Ye Zhongsheng", "hero.role": "AI Project Manager <span style=\"color:var(--ink-3)\">/</span> <span class=\"grad-txt\">LLM Applications & AI Infrastructure</span>", "hero.intro": "Dual bachelor's degrees in Statistics and Economics from Renmin University of China, with <b>6+ years of experience in AI and fintech</b> (3 years at Huawei, 2 years 8 months at CGB Headquarters). Grew from hands-on development of OS kernels and low-level drivers into a project manager, capable of independently leading <b>40–50 person teams</b> through the full lifecycle of design, development, deployment and operations. Skilled at defining high-value AI agent application scenarios from zero to one.", "hero.cta1": "Explore My Experience", "hero.cta2": "Contact Me", "hero.cap": "<b>Ye Zhongsheng</b> · AI Project Manager / LLM Applications", "stats.title": "Core Metrics", "stats.desc": "Let the numbers speak — from team size and project experience to business value, every investment leaves a clear mark.", "stat1.num": "40–50<span class=\"unit\"> people</span>", "stat1.lbl": "Team Size Led Independently", "stat1.desc": "Full-cycle delivery from design and development to deployment and operations; defining high-value AI agent scenarios from zero to one.", "stat2.num": "6<span class=\"unit\"> yrs+</span>", "stat2.lbl": "AI & Fintech Experience", "stat2.desc": "3 years at Huawei and 2 years 8 months at CGB Headquarters; promoted from frontline developer to project manager.", "stat3.num": "10M<span class=\"unit\">+</span>", "stat3.lbl": "Cost Savings & Efficiency Gains", "stat3.desc": "Value saved by replacing manual sales teams with a recommendation system, plus point-to-point intelligent marketing.", "stat4.num": "1M<span class=\"unit\">+</span>", "stat4.lbl": "Customers Served", "stat4.desc": "Scale supported by the intelligent review system, with millisecond-level high-concurrency AI verification.", "stat5.num": "10<span class=\"unit\">+</span>", "stat5.lbl": "Leading Clients", "stat5.desc": "Government, SOEs, telecom operators and financial institutions (China Mobile, China Unicom, Bank of China, etc.) plus global clients.", "stat6.num": "624<span class=\"unit\"> pts</span>", "stat6.lbl": "CET-6 English Score", "stat6.desc": "Top 50 in provincial gaokao with full marks in Physics; recipient of a CNY 500,000 full Singapore government scholarship.", "about.title": "What I Bring", "about.desc": "An interdisciplinary background, full-cycle project management and engineering delivery let me define business problems from a data perspective and deliver actionable technical solutions.", "about.s1.title": "Interdisciplinary Background", "about.s1.desc": "Dual bachelor's degrees in Statistics and Economics from Renmin University of China, combining statistical modeling, machine learning theory and engineering delivery. SOA actuarial credential holder.", "about.s2.title": "End-to-End Project Management", "about.s2.desc": "Promoted from hands-on development of OS kernels, device drivers and cloud services to project manager; independently leads 40–50 person teams across the full lifecycle.", "about.s3.title": "Cross-Domain Collaboration", "about.s3.desc": "Cross-department and cross-enterprise delivery across mobile, PC and automotive; clients span government, SOEs and leaders such as China Mobile, China Unicom and Bank of China.", "about.s4.title": "Global Communication & Productization", "about.s4.desc": "Works with global clients on requirements analysis, translating business needs into productized solutions that create and monetize value on Huawei Cloud.", "about.s5.title": "Execution & Commitment", "about.s5.desc": "Proactive and results-driven, thriving under sustained high intensity; well-versed in distributed computing, microservice governance and open-source stacks such as Redis and MQ.", "about.s6.title": "Data-Driven Decisions", "about.s6.desc": "Applies rigorous methods to big data analytics and user research, decomposes human-factor experience needs, identifies optimal thresholds and drives data-backed design decisions.", "exp.title": "Work Experience", "exp.desc": "From research institutes to fintech and Huawei's core AI business, consistently creating measurable value in complex scenarios.", "exp.j1.company": "Huawei Technologies Co., Ltd.", "exp.j1.role": "Project Manager · LLM Applications & AI Infrastructure", "exp.j1.date": "Apr 2023 – Present", "exp.j1.l1": "<b>AI Agent Architecture & Core Development:</b> Led architecture design and core code for agent applications with task planning, memory storage and tool invocation, continuously improving their \"IQ\" and \"EQ\".", "exp.j1.l2": "<b>LLM Integration & Prompt Engineering:</b> Deep integration with mainstream LLM APIs such as DeepSeek and OpenAI; implemented and optimized RAG, multi-turn dialogue and plugin mechanisms to reduce hallucinations and ensure data accuracy.", "exp.j1.l3": "<b>AI Infrastructure & Operations:</b> Container packaging and cloud deployment (Docker / Linux), performance benchmarking and bottleneck analysis, local LLM deployment and compute planning, plus NVIDIA hardware and CUDA driver debugging.", "exp.j1.l4": "<b>HarmonyOS Development:</b> Built dual-framework HarmonyOS–Android applications (browser, file manager, gallery, etc.) with Java / C++ / ArkTS, backed by years of deep kernel, driver and rendering-engine experience.", "exp.j1.l5": "<b>Project Coordination & Team Operations:</b> Independently leads 40–50 person teams, working closely with product, backend and algorithm teams to break down complex requirements, design solutions and drive high-quality delivery.", "exp.j2.company": "China Guangfa Bank, Head Office", "exp.j2.role": "Project Supervisor · Senior Director, Asset Management Dept.", "exp.j2.date": "Aug 2020 – Apr 2023", "exp.j2.l1": "<b>Recommendation & Intelligent Risk Control:</b> Developed neural-network ensembles for risk identification from behavioral sequences, text and images, deploying anomaly detection, graph neural networks and user behavior modeling.", "exp.j2.l2": "<b>Cost Savings (CNY 10M scale):</b> Generated product lists with distributed GPU computing to replace manual sales teams with point-to-point marketing, cutting CNY 10M-scale labor and risk costs.", "exp.j2.l3": "<b>OCR & Computer Vision:</b> Led full development and deployment of face recognition, OCR and defect detection using TensorFlow, Paddle, PyTorch, YOLO and OpenCV / Halcon.", "exp.j2.l4": "<b>Intelligent Review System:</b> Built a system serving millions of customers with millisecond-level high concurrency, replacing manual verification and calibration with AI.", "exp.j2.l5": "<b>Enterprise Data Warehouse:</b> Built a data warehouse on Presto and Spark, owning core business modules, data model design, ETL implementation and BI portal systems.", "exp.j3.company": "Digital China (China) Co., Ltd.", "exp.j3.role": "Data Developer (Intern)", "exp.j3.date": "Jun 2019 – Jan 2020", "exp.j3.l1": "<b>Medical Imaging Algorithms:</b> Applied convolutional neural networks to CT / MRI images for tissue and organ recognition and segmentation; designed suspicious lung nodule detection algorithms.", "exp.j3.l2": "<b>Algorithm Engineering:</b> Engineered face recognition, liveness detection, OCR, image recognition and video generation algorithms; authored vision patents and papers.", "exp.j4.company": "Institute of Information Engineering, Chinese Academy of Sciences", "exp.j4.role": "Research Assistant (Intern)", "exp.j4.date": "Dec 2018 – Jun 2019", "exp.j4.l1": "<b>Statistics & National Accounts Research:</b> Applied big data and machine learning to analyze population structure and economic development across provinces, supporting national accounting and government decision-making.", "skills.title": "Technical Skills", "skills.desc": "A complete stack spanning LLM AI, big data, engineering and system operations, supporting end-to-end delivery from research to production.", "skills.c1": "<span class=\"bar\"></span>Programming Languages", "skills.c2": "<span class=\"bar\"></span>AI & Large Models", "skills.c3": "<span class=\"bar\"></span>Big Data Components", "skills.c4": "<span class=\"bar\"></span>Frameworks & Databases", "skills.c5": "<span class=\"bar\"></span>Data Analytics", "skills.c6": "<span class=\"bar\"></span>Systems & Operations", "skills.c7": "<span class=\"bar\"></span>Computer Vision", "skills.c8": "<span class=\"bar\"></span>Engineering Methods", "tag.agent": "Agent Architecture", "tag.prompt": "Prompt Engineering", "tag.dialog": "Multi-turn Dialogue", "tag.llmapi": "LLM API Integration", "tag.localdeploy": "Local Deployment", "tag.compute": "Compute Planning", "tag.dbopt": "DB Optimization", "tag.multistat": "Multivariate Statistics", "tag.riskmodel": "Risk Modeling", "tag.harmony": "HarmonyOS", "tag.micro": "Microservice Governance", "tag.seg": "Image Segmentation", "tag.retrieval": "Image Retrieval", "tag.face": "Face Recognition", "tag.liveness": "Liveness Detection", "tag.oop": "Object-Oriented Programming", "tag.systemdesign": "System Design", "tag.distributed": "Distributed Computing", "tag.datamodel": "Data Modeling", "tag.perf": "Performance Tuning", "edu.title": "Education", "edu.honors.title": "Certificates & Honors", "edu.school": "Renmin University of China", "edu.degree": "Statistics & Economics · Dual Bachelor's Degree", "edu.courses": "985 / Double First-Class university · Top-ranked school by ministry evaluation · Full-time, verifiable via CHSI<br><b>Core courses:</b> Probability & Mathematical Statistics, Finance, Actuarial Models, Quantum Mechanics, Operating Systems, Introduction to Algorithms, Machine Learning, Deep Learning, etc.", "edu.h1": "<b>Certifications & Language:</b> SOA actuarial credential; CET-6 score of 624", "edu.h2": "<b>Scholarships:</b> CNY 500,000 full Singapore government scholarship; AIA Actuarial Scholarship at Renmin University", "edu.h3": "<b>Competitions & Practice:</b> First prize, College Student Innovation Experiment Competition; Outstanding Individual in Social Practice", "edu.h4": "<b>Exams:</b> Top 50 in provincial gaokao (full marks in Physics); first place in city-wide zhongkao", "contact.title": "Let's Talk", "contact.desc": "Fully verifiable academic credentials. Let’s explore the possibilities of AI agents and large models together and create measurable business value.", "contact.phone": "Phone / WeChat: 18813061260", "footer.text": "© 2026 Ye Zhongsheng · AI Project Manager / LLM Applications & AI Infrastructure · Built with care, continuously improving"};
+  const ZH_STORE = {};
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ ZH_STORE[el.dataset.i18n]=el.innerHTML; });
+  const TITLE_ZH=document.title, TITLE_EN="Ye Zhongsheng | AI Project Manager";
+  const metaDesc=document.querySelector('meta[name="description"]');
+  const DESC_ZH=metaDesc?metaDesc.content:'', DESC_EN="Ye Zhongsheng — AI Project Manager with 6+ years in AI and fintech, dual bachelor's degrees from Renmin University of China, specializing in LLM applications, AI agent architecture and team leadership.";
+  let curLang='zh';
+  function applyLang(l){
+    curLang=l;
+    const en=(l==='en');
+    document.documentElement.lang=en?'en':'zh-CN';
+    if(en) document.title=TITLE_EN; else document.title=TITLE_ZH;
+    if(metaDesc) metaDesc.content=en?DESC_EN:DESC_ZH;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k=el.dataset.i18n;
+      el.innerHTML=(en && I18N_EN[k]!==undefined)?I18N_EN[k]:(ZH_STORE[k]!==undefined?ZH_STORE[k]:el.innerHTML);
+    });
+    const label=document.getElementById('langLabel');
+    if(label) label.textContent=en?'中文':'EN';
+    const lt=document.getElementById('langToggle');
+    if(lt){ lt.title=en?'切换到中文':'Switch to English'; lt.setAttribute('aria-label',lt.title); }
+    const mt=document.getElementById('menuToggle');
+    if(mt) mt.setAttribute('aria-label',en?'Menu':'菜单');
+    try{ localStorage.setItem('site-lang',l); }catch(e){}
+  }
+  try{ const saved=localStorage.getItem('site-lang'); if(saved==='en') applyLang('en'); }catch(e){}
+  const langToggle=document.getElementById('langToggle');
+  if(langToggle) langToggle.addEventListener('click',()=>applyLang(curLang==='zh'?'en':'zh'));
+
 </script>
 </body>
 </html>
