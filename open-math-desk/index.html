@@ -29,8 +29,7 @@
 }
 </script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://axle.axiommath.ai https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'none'">
-<!-- 第三方统计脚本锁定版本并用 SRI 校验，避免 @latest 随时被替换成别的内容 -->
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.2/lib/analytics.global.js" integrity="sha384-LyPTz2b5ouK0guvsytRgEsTSlp6wDfHS835Od1BsOTOTaR8OwORMHVClkA0NJ3bR" crossorigin="anonymous"></script>
+<!-- 不放第三方统计：全站无 cookie、无后端，CSP 也就不必给外部上报域名开口子 -->
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
