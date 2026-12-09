@@ -25,11 +25,15 @@ the address shown on the site (labelled "联系我 / Contact me").
 
 2. THIRD-PARTY PROBLEM CATALOGUE / 第三方题目目录
 ---------------------------------------------------------
-The bulk problem catalogue (catalog/oma-catalog.json.gz, 62,954 records) is an
-aggregation of records that are publicly available from the sources listed
-below, each under its own licence. Aggregation tooling is Apache-2.0.
-海量题库目录（62,954 条）是对下列公开来源记录的汇集，每条按其自身许可使用；
-汇集工具以 Apache-2.0 发布。
+The bulk problem catalogue (catalog/oma-catalog.json.gz, 62,954 records) is
+built MAINLY ON WIKIPEDIA ARTICLES (via the normal CC BY-SA route), with OEIS,
+MathOverflow / Math.SE, arXiv metadata and formal-conjectures Lean statements
+as supplements. Every record is used under its own licence; the aggregation
+tooling is Apache-2.0.
+海量题库目录（62,954 条）以维基百科（Wikipedia）条目的表述为主干（按 CC BY-SA
+正常途径使用），另补充 OEIS、MathOverflow / Math.SE、arXiv 元数据与
+formal-conjectures 的 Lean 陈述；每条按其自身许可使用，汇集工具以 Apache-2.0
+发布。
 
 The copyright in every problem statement, question text, abstract and summary
 belongs to its ORIGINAL AUTHOR. This site claims NO ownership over any problem,

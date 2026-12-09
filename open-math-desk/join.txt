@@ -94,6 +94,25 @@ DATA MODEL (IndexedDB stores)
   catalog      public problem catalogue (read-only, on demand)
   verifications  AXLE machine-check records (layer 02 facts only)
 
+SOLVED RECORDS / 已解决记录
+  data/solved.js  134 entries: 21 solved (Lean kernel check or a published proof)
+                  + 113 claimed but not independently verified. Every entry links
+                  to the proof, paper, registry or OEIS entry — that is the answer.
+                  Notes are written by this site; upstream text is not mirrored.
+                  UI: #/solved. The site aggregates public status; it adjudicates nothing.
+  data/solved.js  134 条：21 条已解决（Lean 内核核验或已发表证明）+ 113 条宣称未证实。
+                  每条直链证明/论文/注册表/OEIS 条目——这就是「答案」。注记为本站自撰，
+                  不镜像上游文字。入口 #/solved。本站只汇总，不裁决。
+
+SUBSCRIPTION LEDGER / 订阅账本
+  api/licenses.json + api/licenses.sig  public ledger, appended only by the owner.
+                  Each entry stores SHA-256 of an order number plus plan and expiry,
+                  no personal data. Signed with ECDSA P-256 (dsaEncoding ieee-p1363);
+                  the site ships only the public key, so nobody else can add or edit
+                  an entry. Buyers unlock by entering their order number, on any device.
+                  公开账本，只存订单号的 SHA-256 + 档位 + 到期日，无个人信息；ECDSA P-256
+                  签名，站点只持公钥，第三方无法增加或改写条目。买家凭订单号在任何设备解锁。
+
 LICENCE
 Site code: PROPRIETARY, all rights reserved, source not published (LICENSE.txt).
 Readable-in-browser is not a licence to copy or reuse the code.
