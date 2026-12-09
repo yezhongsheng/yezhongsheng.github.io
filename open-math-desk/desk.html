@@ -3,95 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111833'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f5b942'%3E%E2%84%A9%3C/text%3E%3C/svg%3E">
-<title>开放数学协作台 · Open Math Desk</title>
-<meta name="description" content="一个动态的开放问题协作台：认领、心跳、提交、四层验证状态机、归约步骤、积分与悬赏。">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Open Math Desk">
-<meta property="og:title" content="开放数学协作台 · Open Math Desk">
-<meta property="og:description" content="认领、心跳、提交、四层验证状态机；62,954 道公开数学问题；Lean 云端核验；代码入库到你自己的仓库。">
-<meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://yezhongsheng.github.io/open-math-desk/desk.html">
-<meta property="og:url" content="https://yezhongsheng.github.io/open-math-desk/desk.html">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Open Math Desk · 开放数学协作台",
-  "url": "https://yezhongsheng.github.io/open-math-desk/desk.html",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Any modern browser",
-  "description": "开放问题协作台：认领、心跳、提交、四层验证状态机、归约步骤、积分与悬赏，含 62,954 道公开问题与 Lean 4 云端核验。",
-  "inLanguage": ["zh-CN", "en"],
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
-}
-</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://axle.axiommath.ai https://api.github.com https://github.com https://cdn.jsdelivr.net https://dem.rumt-zh.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-<!-- 第三方统计脚本锁定版本并用 SRI 校验，避免 @latest 随时被替换成别的内容 -->
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.2/lib/analytics.global.js" integrity="sha384-LyPTz2b5ouK0guvsytRgEsTSlp6wDfHS835Od1BsOTOTaR8OwORMHVClkA0NJ3bR" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="css/app.css">
+<title>开放数学协作台</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://yezhongsheng.github.io/open-math-desk/">
+<!-- 旧入口：内容已并入 index.html（问题排名即首页）。保留这个地址只为不让旧链接断掉。 -->
+<script>location.replace('index.html' + (location.hash || '#/problems'));</script>
+<noscript><meta http-equiv="refresh" content="0;url=index.html"></noscript>
+<style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b1020;color:#eef2ff;padding:48px;line-height:1.7}a{color:#f5b942}</style>
 </head>
 <body>
-<div id="app">
-  <header class="top">
-    <a class="brand" href="index.html">
-      <span class="brand-m">Ω</span>
-      <span>开放数学协作台<small>Open Math Desk</small></span>
-    </a>
-    <nav id="nav">
-      <a href="#/desk" data-v="desk">任务台</a>
-      <a href="#/problems" data-v="problems">问题库</a>
-      <a href="#/catalog" data-v="catalog">海量题库</a>
-      <a href="#/solved" data-v="solved">已解决</a>
-      <a href="#/verify" data-v="verify">Lean 验证</a>
-      <a href="#/newproblem" data-v="newproblem">提交问题</a>
-      <a href="#/steps" data-v="steps">归约步骤</a>
-      <a href="#/activity" data-v="activity">动态</a>
-      <a href="#/leaderboard" data-v="leaderboard">积分榜</a>
-      <a href="#/bounties" data-v="bounties">悬赏</a>
-      <a href="#/pricing" data-v="pricing">订阅</a>
-      <a href="#/account" data-v="account">账号</a>
-      <a href="#/sponsors" data-v="sponsors">赞助</a>
-      <a href="#/about" data-v="about">关于</a>
-    </nav>
-    <div class="top-right">
-      <button id="langBtn" class="btn ghost sm" title="切换语言">EN</button>
-      <span id="who" class="who"><span class="dot"></span>未设置身份</span>
-    </div>
-  </header>
-
-  <div id="notice" class="notice">
-    <span class="i18n-zh"><b>说明：</b>62,954 道题的标题、陈述、领域与难度<strong>永久免费</strong>，做题、提交证明、Lean 云核验与代码入库都不收费；订阅只解锁每道题的完整研究档案。机器核验通过不等于学界接受，本站不裁决任何数学结论。</span>
-    <span class="i18n-en" hidden><b>Note:</b> titles, statements, fields and difficulty for all 62,954 problems are <strong>free forever</strong>. Solving, proof submission, Lean cloud checks and code commits cost nothing; a subscription only unlocks each problem's full research dossier. A machine check passing is not academic acceptance — this site adjudicates no mathematical claim.</span>
-  </div>
-
-  <main id="main"><div class="loading">正在打开本地数据库…</div></main>
-
-  <footer class="foot">
-    <div>© 2026 本站维护者 · 保留所有权利 <span class="muted">All rights reserved</span></div>
-    <div class="foot-sub">
-      <a href="legal.html">法律声明</a> · <a href="LICENSE.txt" target="_blank" rel="noopener">LICENSE</a>
-      · <a href="NOTICE.txt" target="_blank" rel="noopener">许可与署名</a>
-      · <a href="SECURITY.txt" target="_blank" rel="noopener">安全说明</a>
-      · <a href="mailto:18813061260@163.com">18813061260@163.com</a>
-    </div>
-  </footer>
-</div>
-
-<div id="modal" class="modal" hidden><div class="modal-in" id="modalIn"></div></div>
-<div id="toast" class="toast"></div>
-
-<script src="js/i18n.js"></script>
-<script src="js/store.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/lean.js"></script>
-<script src="js/github.js"></script>
-<script src="data/solved.js"></script>
-<script src="data/dossier.js"></script>
-<script src="js/account.js"></script>
-<script src="js/views.js"></script>
-<script src="js/app.js"></script>
+<p>页面已并入首页，正在跳转…</p>
+<p><a href="index.html">继续 →</a></p>
 </body>
 </html>

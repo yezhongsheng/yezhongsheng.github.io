@@ -132,11 +132,12 @@ visitor's code on a server. AXLE's own terms apply to that use.
 Lean 编译与证明核验在访客浏览器中直接调用 AXLE 公共服务，本站不运行 Lean
 内核、不代理请求、不在服务器保存访客代码；使用该服务受 AXLE 自身条款约束。
 
-GitHub code submission uses a personal access token supplied by the visitor,
-held in memory only, and writes to the visitor's own repository via the public
-GitHub REST API. No token is stored by this site.
-代码入库使用访客自行提供的 PAT（仅内存），通过 GitHub 公开 API 写入访客
-自己的仓库；本站不保存任何 token。
+Submitted code is never uploaded to or stored on any server by this site: the
+page compiles it in the browser via AXLE and then puts the code into an e-mail
+the visitor sends to the maintainer themselves. There is no GitHub token, no
+repository write and no stored copy.
+本站不接收、不存储提交的代码：页面只在浏览器里经 AXLE 编译，随后把代码放进
+一封由访客自己发出的邮件。没有 GitHub token、不写任何仓库、不留副本。
 
 
 6. NO WARRANTy / 免责

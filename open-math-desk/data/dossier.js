@@ -191,7 +191,15 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function fieldOf(cat) { return FIELD[cat] || null; }
+  function fieldOf(cat) {
+    /* 题库里的 cat 是英文（Number Theory…），本站策展条目是中文（数论…），两边都要能查 */
+    if (!cat) return null;
+    if (FIELD[cat]) return FIELD[cat];
+    for (var k in FIELD) {
+      if (FIELD[k].zh === cat || FIELD[k].en === cat) return FIELD[k];
+    }
+    return null;
+  }
   function scholar(q) { return 'https://scholar.google.com/scholar?q=' + encodeURIComponent(q); }
   function arxiv(q) { return 'https://arxiv.org/a?searchtype=all&query=' + encodeURIComponent(q); }
   function pick(a) { return EN() ? a[1] : a[0]; }
