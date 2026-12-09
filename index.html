@@ -175,7 +175,65 @@
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
   .reveal.in{opacity:1;transform:none}
 
+  /* ===== 动效增强 ===== */
+  @keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes gradFlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .hero .badge,.hero h1,.hero .role,.hero .intro,.hero .cta-row{opacity:0;animation:heroIn .78s cubic-bezier(.2,.7,.3,1) forwards}
+  .hero .badge{animation-delay:.05s}
+  .hero h1{animation-delay:.14s}
+  .hero .role{animation-delay:.2s}
+  .hero .intro{animation-delay:.28s}
+  .hero .cta-row{animation-delay:.36s}
+  .hero-grid>div:last-child{opacity:0;animation:heroIn .95s cubic-bezier(.2,.7,.3,1) .22s forwards}
+
+  .grad-txt{background-size:200% 100%;animation:gradFlow 7s linear infinite}
+  .avatar-wrap{animation:floatY 7s ease-in-out infinite}
+
+  /* 卡片光斑跟随鼠标 */
+  .stat,.strength,.skill-card,.box{position:relative;isolation:isolate;overflow:hidden}
+  .stat::after,.strength::after,.skill-card::after,.box::after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s;
+    background:radial-gradient(250px circle at var(--mx,50%) var(--my,50%),rgba(47,109,246,.10),transparent 65%);
+  }
+  .stat:hover::after,.strength:hover::after,.skill-card:hover::after,.box:hover::after{opacity:1}
+
+  /* 技能标签逐条入场 */
+  .skill-card .tag{opacity:0}
+  .skill-card.in .tag{animation:fadeUp .42s ease forwards;animation-delay:calc(var(--i,0) * 26ms)}
+
+  /* 时间线进度 + 节点点亮 */
+  .tl-fill{position:absolute;left:7px;top:8px;width:2px;height:0;background:linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:2px;transition:height .15s linear;z-index:1}
+  .job::before{transition:background .3s,box-shadow .3s,transform .3s}
+  .job.on::before{background:var(--accent);box-shadow:0 0 0 5px rgba(47,109,246,.13);transform:scale(1.08)}
+
+  /* 导航当前区块高亮 */
+  .nav-links a{position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--accent);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .26s}
+  .nav-links a.active{color:var(--accent)}
+  .nav-links a.active::after{transform:scaleX(1)}
+
+  /* 回到顶部 */
+  #toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line-2);display:grid;place-items:center;cursor:pointer;z-index:55;opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:.3s;box-shadow:0 6px 22px rgba(16,32,64,.11)}
+  #toTop.show{opacity:1;transform:none;pointer-events:auto}
+  #toTop:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+  #toTop svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 复制提示 */
+  #toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,16px);background:var(--ink);color:#fff;font-size:13px;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;z-index:70;box-shadow:0 10px 30px rgba(16,32,64,.22)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .chip[data-copy]{cursor:pointer}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .hero .badge,.hero h1,.hero .role,.hero .intro,.hero .cta-row,.hero-grid>div:last-child,.skill-card .tag{opacity:1!important}
+    .reveal{opacity:1;transform:none}
+  }
+
   @media(max-width:900px){
+    .nav-links a::after{display:none}
     .hero-grid{grid-template-columns:1fr;gap:44px}
     .avatar-card{order:-1;justify-content:flex-start}
     .nav-links{display:none;position:absolute;top:64px;left:16px;right:16px;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--shadow)}
@@ -289,6 +347,7 @@
       <p data-i18n="exp.desc">从科研机构到金融科技，再到华为 AI 核心业务，持续在复杂场景中创造可衡量的价值。</p>
     </div>
     <div class="timeline">
+      <span class="tl-fill" aria-hidden="true"></span>
       <div class="job reveal">
         <div class="top"><div><h3 data-i18n="exp.j1.company">华为技术有限公司</h3><div class="org" data-i18n="exp.j1.role">项目经理 · 大模型应用与 AI 基础设施</div></div><span class="date" data-i18n="exp.j1.date">2023.04 – 至今</span></div>
         <ul>
@@ -370,12 +429,17 @@
       <h2 data-i18n="contact.title">让我们聊聊</h2>
       <p data-i18n="contact.desc">全日制学历可查，期待与你探讨 AI 智能体与大模型的更多可能，一起创造可量化的业务价值。</p>
       <div class="contact-info">
-        <a href="tel:18813061260" class="chip"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg><span data-i18n="contact.phone">电话 / 微信：18813061260</span></a>
-        <a href="mailto:18813061260@163.com" class="chip"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>18813061260@163.com</a>
+        <a href="tel:18813061260" class="chip" data-copy="18813061260" title="点击复制"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg><span data-i18n="contact.phone">电话 / 微信：18813061260</span></a>
+        <a href="mailto:18813061260@163.com" class="chip" data-copy="18813061260@163.com" title="点击复制"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>18813061260@163.com</a>
       </div>
     </div>
   </section>
 </main>
+
+<button id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <div class="wrap" data-i18n="footer.text">© 2026 <span>叶中盛</span> · AI 项目经理 / 大模型应用与 AI 基础设施 · 用心构建，持续精进</div>
@@ -433,6 +497,132 @@
   try{ const saved=localStorage.getItem('site-lang'); if(saved==='en') applyLang('en'); }catch(e){}
   const langToggle=document.getElementById('langToggle');
   if(langToggle) langToggle.addEventListener('click',()=>applyLang(curLang==='zh'?'en':'zh'));
+
+  /* ===== 交互增强 ===== */
+  (function(){
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 卡片光斑跟随 */
+    if(!reduce){
+      document.querySelectorAll('.stat,.strength,.skill-card,.box').forEach(card=>{
+        card.addEventListener('mousemove',e=>{
+          const r=card.getBoundingClientRect();
+          card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+          card.style.setProperty('--my',(e.clientY-r.top)+'px');
+        });
+      });
+    }
+
+    /* 技能标签序号 */
+    document.querySelectorAll('.skill-card').forEach(card=>{
+      card.querySelectorAll('.tag').forEach((t,i)=>t.style.setProperty('--i',i));
+    });
+
+    /* 数字滚动 */
+    function countUp(el){
+      if(el.dataset.counted) return;
+      el.dataset.counted='1';
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      const items=[]; let n;
+      while(n=walker.nextNode()){
+        if(/\d/.test(n.nodeValue)) items.push({node:n,src:n.nodeValue});
+      }
+      if(!items.length) return;
+      if(reduce){ return; }
+      const dur=1150, t0=performance.now();
+      function frame(t){
+        const p=Math.min(1,(t-t0)/dur);
+        const e=1-Math.pow(1-p,3);
+        items.forEach(it=>{
+          it.node.nodeValue=it.src.replace(/\d+/g,d=>{
+            const target=parseInt(d,10);
+            return String(Math.round(target*e)).padStart(d.length,'0');
+          });
+        });
+        if(p<1) requestAnimationFrame(frame);
+        else items.forEach(it=>{ it.node.nodeValue=it.src; });
+      }
+      requestAnimationFrame(frame);
+    }
+    if('IntersectionObserver' in window){
+      const no=new IntersectionObserver(es=>{
+        es.forEach(en=>{
+          if(en.isIntersecting){ countUp(en.target); no.unobserve(en.target); }
+        });
+      },{threshold:.5});
+      document.querySelectorAll('.stat .num').forEach(el=>no.observe(el));
+    }
+
+    /* 时间线进度 + 节点点亮 */
+    const tl=document.querySelector('.timeline');
+    const fill=document.querySelector('.tl-fill');
+    const jobs=[].slice.call(document.querySelectorAll('.job'));
+    function tlUpdate(){
+      if(!tl||!fill) return;
+      const r=tl.getBoundingClientRect();
+      const line=(window.innerHeight*0.62)-r.top;
+      const p=Math.max(0,Math.min(1,line/r.height));
+      fill.style.height=(r.height*p)+'px';
+      jobs.forEach(j=>{
+        j.classList.toggle('on', j.getBoundingClientRect().top < window.innerHeight*0.62);
+      });
+    }
+
+    /* 导航区块高亮 */
+    const secs=[].slice.call(document.querySelectorAll('main section[id]'));
+    const links=[].slice.call(document.querySelectorAll('.nav-links a'));
+    function spy(){
+      let cur='';
+      secs.forEach(s=>{ if(s.getBoundingClientRect().top<=150) cur=s.id; });
+      links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+    }
+
+    /* 回到顶部 */
+    const toTop=document.getElementById('toTop');
+    if(toTop) toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+    /* 一键复制 */
+    const toast=document.getElementById('toast');
+    let timer=null;
+    function showToast(msg){
+      if(!toast) return;
+      toast.textContent=msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer=setTimeout(()=>toast.classList.remove('show'),1900);
+    }
+    function copyText(txt){
+      if(navigator.clipboard&&window.isSecureContext){
+        navigator.clipboard.writeText(txt).then(()=>showToast('已复制：'+txt)).catch(()=>showToast('复制失败，请手动选择'));
+      }else{
+        const ta=document.createElement('textarea');
+        ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); showToast('已复制：'+txt); }
+        catch(e){ showToast('复制失败，请手动选择'); }
+        document.body.removeChild(ta);
+      }
+    }
+    document.querySelectorAll('[data-copy]').forEach(el=>{
+      el.addEventListener('click',e=>{ e.preventDefault(); copyText(el.dataset.copy); });
+    });
+
+    /* 合并滚动处理 */
+    let ticking=false;
+    function onScroll(){
+      if(ticking) return;
+      ticking=true;
+      requestAnimationFrame(()=>{
+        ticking=false;
+        if(toTop) toTop.classList.toggle('show', window.scrollY>520);
+        tlUpdate(); spy();
+      });
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    window.addEventListener('load',onScroll);
+    onScroll();
+  })();
 
 </script>
 </body>
