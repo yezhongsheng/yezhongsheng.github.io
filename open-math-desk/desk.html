@@ -28,7 +28,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
 }
 </script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://axle.axiommath.ai https://api.github.com https://cdn.jsdelivr.net https://dem.rumt-zh.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://axle.axiommath.ai https://api.github.com https://github.com https://cdn.jsdelivr.net https://dem.rumt-zh.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <!-- 第三方统计脚本锁定版本并用 SRI 校验，避免 @latest 随时被替换成别的内容 -->
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.2/lib/analytics.global.js" integrity="sha384-LyPTz2b5ouK0guvsytRgEsTSlp6wDfHS835Od1BsOTOTaR8OwORMHVClkA0NJ3bR" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="css/app.css">
@@ -50,6 +50,8 @@
       <a href="#/activity" data-v="activity">动态</a>
       <a href="#/leaderboard" data-v="leaderboard">积分榜</a>
       <a href="#/bounties" data-v="bounties">悬赏</a>
+      <a href="#/pricing" data-v="pricing">订阅</a>
+      <a href="#/account" data-v="account">账号</a>
       <a href="#/sponsors" data-v="sponsors">赞助</a>
       <a href="#/about" data-v="about">关于</a>
     </nav>
@@ -60,7 +62,8 @@
   </header>
 
   <div id="notice" class="notice">
-    <b>说明：</b>数据存在<strong>本浏览器</strong>（IndexedDB），多标签页实时同步，跨设备不共享。Lean 核验调用 <strong>AXLE 免费云接口</strong>（第 2 层机器核验，非学界接受）；提交的代码可用你的 token 写入你的 GitHub 仓库。本站不发放奖金、不裁决正确性。
+    <span class="i18n-zh"><b>说明：</b>62,954 道题的标题、陈述、领域与难度<strong>永久免费</strong>，做题、提交证明、Lean 云核验与代码入库都不收费；订阅只解锁每道题的完整研究档案。机器核验通过不等于学界接受，本站不裁决任何数学结论。</span>
+    <span class="i18n-en" hidden><b>Note:</b> titles, statements, fields and difficulty for all 62,954 problems are <strong>free forever</strong>. Solving, proof submission, Lean cloud checks and code commits cost nothing; a subscription only unlocks each problem's full research dossier. A machine check passing is not academic acceptance — this site adjudicates no mathematical claim.</span>
   </div>
 
   <main id="main"><div class="loading">正在打开本地数据库…</div></main>
@@ -84,6 +87,8 @@
 <script src="js/ui.js"></script>
 <script src="js/lean.js"></script>
 <script src="js/github.js"></script>
+<script src="data/dossier.js"></script>
+<script src="js/account.js"></script>
 <script src="js/views.js"></script>
 <script src="js/app.js"></script>
 </body>
