@@ -1,0 +1,3 @@
+# 账本与签名必须字节一致，禁止任何换行/编码转换
+api/licenses.json -text -diff
+api/licenses.sig -text -diff
