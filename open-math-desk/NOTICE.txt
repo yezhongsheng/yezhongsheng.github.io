@@ -1,0 +1,156 @@
+NOTICE — Open Math Desk / 开放数学协作台
+=========================================================
+Last updated: 2026-12-09
+
+1. ORIGINAL CODE / 本站原创代码
+---------------------------------------------------------
+The HTML, CSS, JavaScript, build scripts and documentation written for this
+site are PROPRIETARY and not open source. All rights reserved; no permission
+is granted to copy, modify or redistribute the source. See LICENSE.txt.
+Because this is a client-side application the code is technically readable in
+a visitor's browser — that visibility is not a licence and does not place the
+code in the public domain.
+本站自建的页面、样式、脚本、构建脚本与文档为**专有软件、非开源**，保留所有
+权利，未授予复制、修改或再分发的许可，见 LICENSE.txt。本站是客户端应用，
+代码在访客浏览器中技术上可读——但「可读」不等于授权，也不代表进入公有领域。
+
+"Open Math Desk" and the site design are not affiliated with, endorsed by, or
+sponsored by any of the third parties named below.
+本站与下列第三方均无隶属、背书或赞助关系。
+
+No personal name of the maintainer is published on this site. Contact is via
+the address shown on the site (labelled "联系我 / Contact me").
+本站不公开维护者真实姓名，联系方式以「联系我 / Contact me」标注。
+
+
+2. THIRD-PARTY PROBLEM CATALOGUE / 第三方题目目录
+---------------------------------------------------------
+The bulk problem catalogue (catalog/oma-catalog.json.gz, 62,954 records) is
+derived from the PUBLIC data of:
+海量题库目录（62,954 条）来源于以下项目的公开数据：
+
+    lefttosolve2/open-math-agents
+    https://github.com/lefttosolve2/open-math-agents
+    Repository code: Apache-2.0. Dataset: per-record licences as listed below.
+    仓库代码为 Apache-2.0；数据集按每条记录各自许可，见下。
+
+The copyright in every problem statement, question text, abstract and summary
+belongs to its ORIGINAL AUTHOR. This site claims NO ownership over any problem,
+statement, conjecture or solution. Every catalogue card displays the original
+SOURCE and LICENCE string and links back to the original page.
+每道题的陈述、问题正文、摘要版权归原作者所有。本站不主张任何题目、陈述、
+猜想或解答的所有权；每条目录卡片均显示原始来源与许可，并回链原页面。
+
+Attribution granularity: where the upstream record supplies an author name it
+is retained in the upstream files; where it does not (most OEIS / MathOverflow
+/ Stack Exchange rows), the linked ORIGINAL PAGE carries the author's name and
+the full question text, and is treated as the attribution URI required by
+CC BY-SA. This site therefore does not invent or guess author names. If you
+are the author of an item and want explicit name credit added (or the item
+removed), contact the maintainer via "联系我 / Contact me".
+署名粒度说明：上游记录提供作者名的，作者名保留在上游原始文件中；未提供的
+（多数 OEIS / MathOverflow / Stack Exchange 条目），以回链的原页面作为
+CC BY-SA 所要求的署名 URI —— 原页面载有作者姓名与完整正文。本站不臆造作者
+姓名。若您是某条目的作者，希望补上署名或移除该条目，请通过站内
+「联系我 / Contact me」联系维护者。
+
+Upstream source files are kept in tools/_source/ for reproducibility only and
+are NOT published with the site.
+上游原始数据仅保存在 tools/_source/ 用于复现，不随站点发布。
+
+
+3. PER-SOURCE LICENCES / 各来源许可
+---------------------------------------------------------
+  * formal-conjectures (Lean 4 statements), 3,925 records
+      Apache-2.0 — https://www.apache.org/licenses/LICENSE-2.0
+  * OEIS / OEIS conjectures, 18,913 records
+      OEIS Foundation, CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+      https://oeis.org/
+  * MathOverflow questions, 35,935 records
+      Question text by its MathOverflow author, CC BY-SA 4.0 (after
+      2018-05-02) / CC BY-SA 3.0 (before) —
+      https://creativecommons.org/licenses/by-sa/4.0/
+      https://creativecommons.org/licenses/by-sa/3.0/
+      https://mathoverflow.net/
+  * Mathematics Stack Exchange, 395 records
+      Question text by its author, CC BY-SA 4.0 / 3.0 —
+      https://math.stackexchange.com/
+  * Wikipedia / Wikipedia lists, 942 records
+      Text: Wikipedia contributors, CC BY-SA 4.0 —
+      https://creativecommons.org/licenses/by-sa/4.0/
+      https://www.wikipedia.org/
+  * arXiv abstracts, 3,368 records
+      Metadata CC0 — https://creativecommons.org/publicdomain/zero/1.0/
+      The conjecture itself belongs to the paper's authors; see the linked
+      paper. Abstract text is NOT reproduced wholesale; only short excerpts.
+      猜想归论文作者所有；本站仅保留极短摘录并链接原论文，不复制全文。
+  * Erdős Problems / Open Problem Garden / Green's 100 Open Problems /
+    collected paper problems and other small sources
+      Statement or metadata credited on each card; linked only, no full text
+      reproduced. 逐条署名并仅外链，不复制全文。
+
+Counts are approximate and change when the upstream catalogue is re-ingested.
+数量为近似值，随上游目录更新而变化。
+
+
+4. MODIFICATIONS MADE / 本站所做的修改
+---------------------------------------------------------
+Per CC BY-SA requirements, the following modifications are disclosed:
+按 CC BY-SA 要求，声明本站对上游数据所做的修改：
+
+  - Converted the upstream JSON/JSON.GZ files into a single unified record
+    schema (id, title, summary, source, licence, ref, category, level).
+  - Truncated long question bodies / abstracts to a short summary (<= 180
+    characters) for display; the ORIGINAL Lean statements and titles are kept
+    verbatim where present.
+  - Assigned an approximate difficulty level and a broad field category.
+  - Re-encoded the catalogue as UTF-8 JSON and compressed it with gzip for
+    transfer; no statement text was altered beyond the truncation above.
+  - Added Chinese/English UI strings; the underlying problem texts were NOT
+    machine-translated or rewritten.
+
+  将上游多种 JSON 文件转换为统一字段结构；把过长正文截断为不超过 180 字的
+  摘要（Lean 陈述与标题保持原文）；附加难度估计与学科分类；以 UTF-8 JSON
+  重新编码并 gzip 压缩；未对题目原文做改写或机器翻译。
+
+The modified catalogue is made available under the SAME licences as the
+original records (CC BY-SA 4.0 / 3.0, Apache-2.0, CC0 as applicable), with
+attribution preserved. The ShareAlike obligation applies to this derived
+catalogue dataset only; it does not convert the site's proprietary source code
+into an open-source work, nor does it grant any right to reuse that code.
+修改后的目录按原记录各自的许可提供并保留署名；相同方式共享（SA）义务仅适用于
+该衍生目录数据集，不会使本站专有源码变成开源作品，也不授予任何复用代码的权利。
+
+
+5. MACHINE VERIFICATION / 机器核验服务
+---------------------------------------------------------
+Lean compilation / proof checking calls the AXLE public service
+(https://axle.axiommath.ai) from the visitor's own browser. This site does not
+run a Lean kernel, does not proxy those requests, and does not store any
+visitor's code on a server. AXLE's own terms apply to that use.
+Lean 编译与证明核验在访客浏览器中直接调用 AXLE 公共服务，本站不运行 Lean
+内核、不代理请求、不在服务器保存访客代码；使用该服务受 AXLE 自身条款约束。
+
+GitHub code submission uses a personal access token supplied by the visitor,
+held in memory only, and writes to the visitor's own repository via the public
+GitHub REST API. No token is stored by this site.
+代码入库使用访客自行提供的 PAT（仅内存），通过 GitHub 公开 API 写入访客
+自己的仓库；本站不保存任何 token。
+
+
+6. NO WARRANTy / 免责
+---------------------------------------------------------
+Mathematical problems, statements and progress notes are provided "as is",
+for reference only. "Machine check passed" does NOT mean the mathematical
+community has accepted a result. This site does not award, hold or distribute
+any prize money, and does not issue certificates of correctness.
+题目与进展信息仅供参考、按「原样」提供；机器核验通过 ≠ 学界接受。本站不
+发放、代管或分配任何奖金，也不出具正确性证书。
+
+Clay Mathematics Institute, Millennium Prize Problems, Erdős Problems, OEIS,
+MathOverflow, arXiv and Wikipedia are names of their respective owners and are
+used here only for factual reference. 上述名称仅作事实指称。
+
+To request correction or removal of any attributed item, contact the maintainer
+via the "联系我 / Contact me" address shown on the site.
+如需更正或移除任何署名条目，请通过站内「联系我 / Contact me」联系维护者。

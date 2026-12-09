@@ -1,0 +1,152 @@
+SECURITY MODEL — Open Math Desk / 开放数学协作台
+=========================================================
+Last updated: 2026-12-09
+
+This file states honestly what the attack surface is, what has been done, and
+what is NOT protected. 本文件诚实说明攻击面、已做的防护与仍未防护的部分。
+
+0. ARCHITECTURE / 架构前提
+---------------------------------------------------------
+Static site only: HTML + CSS + JavaScript, no server-side process, no
+database, no login system, no server-held secret.
+纯静态站点：HTML + CSS + JavaScript，无服务端进程、无数据库、无登录系统、
+无服务端持有的密钥。
+
+
+1. THREATS THAT DO NOT APPLY / 不适用的威胁
+---------------------------------------------------------
+* SQL injection / SQL 注入: there is no SQL database and no SQL query anywhere.
+  All state lives in the visitor's own IndexedDB, accessed through the
+  structured IndexedDB API. 本站没有 SQL 数据库、没有任何 SQL 语句；数据只存在
+  访客自己的 IndexedDB 中，通过结构化 API 访问。
+* Server-side dependency vulnerabilities / 服务端依赖漏洞: there is no Node.js
+  or Next.js server, no package.json runtime, no server-side npm tree to audit.
+  本站没有 Node.js / Next.js 服务端、没有运行时 package.json，不存在需要
+  `npm audit` 的服务端依赖树。
+* Credential leakage from a database dump / 数据库拖库: there is no database to
+  dump. 没有数据库可被拖。
+* Cross-device data exposure via a shared backend / 共享后端跨设备泄露: there is
+  no shared backend; data never leaves the visitor's browser.
+  没有共享后端，数据不离开访客浏览器。
+
+
+2. MEASURES IMPLEMENTED / 已实施措施
+---------------------------------------------------------
+a) Transport: the site is served over HTTPS by the hosting platform; all
+   sub-resources are same-origin, so there is no mixed-content surface.
+   托管平台强制 HTTPS，子资源全部同源，无混合内容面。
+
+b) Content-Security-Policy (meta) on both entry pages:
+     default-src 'self'; script-src 'self' 'unsafe-inline' (+ jsDelivr on the
+     desk page); style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;
+     font-src 'self' data:; connect-src 'self' https://axle.axiommath.ai
+     https://api.github.com; object-src 'none'; base-uri 'self';
+     form-action 'none'
+   Effect: even if markup injection occurred, an injected script cannot reach
+   arbitrary hosts (connect-src is pinned to those two APIs), cannot load
+   plugins (object-src none), cannot rebase URLs (base-uri self) and cannot
+   post a form anywhere (form-action none).
+   效果：即使发生标记注入，注入脚本也无法连接任意主机（connect-src 只放行
+   两个 API）、无法加载插件、无法改写 base、无法提交表单。
+
+c) Third-party script pinned + integrity-checked: the analytics script is
+   loaded from a FIXED version with a Subresource Integrity hash, instead of
+   `@latest`, so a swapped CDN payload is refused by the browser.
+   第三方统计脚本锁定版本并带 SRI 哈希，不再用 @latest；CDN 内容被替换时浏览器
+   会拒载。
+
+d) Client-side rate limiting on both external APIs:
+     - Lean/AXLE: one in-flight request, >= 3 s between calls, code <= 20 000
+       characters.
+     - GitHub: one in-flight write, >= 5 s between calls.
+   This prevents the page from being used as an amplifier or from being
+   hammered by an automated loop. It does NOT and cannot stop someone calling
+   AXLE / GitHub directly — those services rate-limit their own endpoints.
+   两个外部接口都做了客户端限流与输入上限，防止本页被当作放大器或被脚本反复
+   触发；但无法阻止有人绕过本页直接请求 AXLE / GitHub，那由对方限流。
+
+e) Input bounds: handle <= 40 chars with a character allow-list; problem id
+   <= 120; repository <= 120; token field <= 255 and never persisted.
+   输入上限：handle 40 字符且限定字符集、问题 id 120、仓库 120、token 255
+   且绝不持久化。
+
+f) No secret storage: the GitHub PAT lives only in a JavaScript variable for
+   the lifetime of the page. It is never written to localStorage, cookies or
+   IndexedDB, and is never sent anywhere except api.github.com.
+   不存密钥：GitHub PAT 只存在于页面内存变量中，不写 localStorage / Cookie /
+   IndexedDB，除 api.github.com 外不发往任何地方。
+
+g) Output escaping: all user- and catalogue-supplied text rendered into the DOM
+   goes through an HTML escaper before insertion.
+   输出转义：所有用户与目录文本在插入 DOM 前都经过 HTML 转义。
+
+h) Referrer policy: strict-origin-when-cross-origin, so outbound links do not
+   leak full page paths to third parties.
+   外部链接采用严格来源 referrer，不泄露完整路径。
+
+i) Upstream 403/429 handled explicitly: GitHub rate-limit responses are shown
+   as a readable message rather than a silent failure.
+   GitHub 限流返回明确提示，不静默失败。
+
+
+3. KNOWN LIMITS / 已知限制（不粉饰）
+---------------------------------------------------------
+* `'unsafe-inline'` is required because both entry pages carry inline scripts
+  and styles. This weakens CSP's XSS protection; the remaining value is in
+  connect-src / object-src / base-uri / form-action, which still hold.
+  两个入口页都含内联脚本与样式，必须保留 'unsafe-inline'，因此 CSP 对 XSS 的
+  防护被削弱；仍有价值的是 connect-src / object-src / base-uri / form-action。
+* `frame-ancestors` and `report-uri` are IGNORED inside a meta-tag CSP, so
+  click-jacking protection cannot be delivered this way. It must be set as an
+  HTTP header by the hosting platform / CDN (recommended when a custom domain
+  and Cloudflare are added). meta 中的 frame-ancestors 会被浏览器忽略，点击
+  劫持防护需由托管层或 CDN 的 HTTP 响应头提供。
+* No server-side WAF, bot filtering or edge rate limiting: those belong to the
+  hosting/CDN layer. Recommended: Cloudflare (free plan) in front of the site.
+  没有服务端 WAF、爬虫过滤或边缘限流，这些属于托管/CDN 层，建议前置 Cloudflare。
+* Client-side code is readable by design (it runs in the browser). What is
+  published is a MINIFIED/OBFUSCATED build: local identifiers are mangled and
+  comments stripped, while the readable source is kept private. Obfuscation
+  raises the cost of copying and is NOT a security boundary — it cannot stop a
+  verbatim mirror of the public pages, and anyone determined enough can still
+  reconstruct behaviour. "Source not published" is a licensing and repository
+  policy, not a technical lock.
+  客户端代码在浏览器中可读是技术必然。公开的是混淆压缩产物：局部标识符被改名、
+  注释被剥离，可读源码不公开。混淆提高抄袭成本，但**不是安全边界**——它挡不住
+  对公开页面的原样镜像，也无法阻止有耐心的人复原逻辑。「源码不公开」是许可与
+  仓库策略，不是技术锁。
+* The catalogue is fetched as one 7.3 MB gzip file. A crawler or hostile client
+  can request it repeatedly and consume bandwidth. Mitigation: CDN caching and
+  edge rate limiting; long term, split it into per-page chunks.
+  题库是单个 7.3MB gzip 文件，爬虫或恶意客户端可反复拉取消耗带宽。缓解：CDN
+  缓存与边缘限流；长期应改为按页分片。
+
+
+4. THIRD-PARTY BOUNDARIES / 第三方责任边界
+---------------------------------------------------------
+* AXLE (https://axle.axiommath.ai) performs Lean compilation in its own
+  infrastructure; its availability, rate limits and data handling are governed
+  by AXLE's terms. This site does not proxy or store those requests.
+* GitHub API handles code commits with the visitor's own token; GitHub's terms
+  and rate limits apply. This site never sees the token server-side.
+* jsDelivr serves the pinned analytics file; integrity is verified by SRI.
+* The platform analytics script reports anonymous page-view events to
+  dem.rumt-zh.com. That host is explicitly allowed in connect-src; nothing is
+  reported from the Lean editor, the problem-id field or the token field.
+  If you prefer zero third-party telemetry, delete the analytics <script> tag
+  from desk.html and drop that host from connect-src: the site works without it.
+平台统计脚本会向 dem.rumt-zh.com 上报匿名页面访问事件，该域已在 connect-src
+显式放行；Lean 编辑器、问题 id 与 token 输入框的内容不会被上报。若希望完全
+没有第三方遥测，删掉 desk.html 里的 analytics 脚本并从 connect-src 去掉该域
+即可，站点功能不受影响。
+
+本站不代理、不存储上述第三方请求；各自的服务条款与限流由其自身负责。
+
+
+5. REPORTING / 报告安全问题
+---------------------------------------------------------
+If you find a vulnerability, please report it privately via the address shown
+on the site ("联系我 / Contact me") instead of publishing it. Include the page,
+the steps and the impact. There is no bounty programme; do not expect payment.
+发现漏洞请通过站内「联系我 / Contact me」私下报告，不要公开；请说明页面、
+复现步骤与影响。本站没有漏洞赏金，不支付报酬。

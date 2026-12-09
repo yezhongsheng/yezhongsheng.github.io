@@ -1,0 +1,9 @@
+# 注意：爬虫只读取域名根目录的 /robots.txt。
+# 本文件位于项目子路径，仅作声明留档；真正生效的规则需放在
+# https://yezhongsheng.github.io/robots.txt（主站仓库根）。
+User-agent: *
+Allow: /
+# 题库压缩包约 7 MB 且按需加载，不必让爬虫反复拉取
+Disallow: /catalog/oma-catalog.json.gz
+
+Sitemap: https://yezhongsheng.github.io/open-math-desk/sitemap.xml

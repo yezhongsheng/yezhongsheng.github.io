@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!--
+    只列可被匿名索引的公开版（GitHub Pages）。
+    带 sharecode 的托管实例对爬虫返回 403，列在这里只会产生失效条目，故不收录。
+    换自定义域名时，把下面所有 https://yezhongsheng.github.io/open-math-desk/ 前缀替换掉即可。
+  -->
+  <url>
+    <loc>https://yezhongsheng.github.io/open-math-desk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://yezhongsheng.github.io/open-math-desk/desk.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yezhongsheng.github.io/open-math-desk/NOTICE.txt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://yezhongsheng.github.io/open-math-desk/SECURITY.txt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

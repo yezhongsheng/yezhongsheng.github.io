@@ -1,0 +1,68 @@
+PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED
+专有软件 · 保留所有权利
+=========================================================
+Copyright (c) 2026 the site maintainer. All rights reserved.
+版权所有 (c) 2026 本站维护者。保留所有权利。
+
+1. WHAT THIS COVERS / 适用范围
+---------------------------------------------------------
+This licence covers the original software of this site: its HTML, CSS,
+JavaScript, build scripts, data-conversion scripts and written documentation.
+本许可适用于本站原创软件：HTML、CSS、JavaScript、构建脚本、数据转换脚本与文档。
+
+It does NOT cover the third-party problem catalogue. Those problem statements
+remain the property of their original authors and are distributed under their
+own licences (CC BY-SA 4.0 / 3.0, Apache-2.0, CC0). See NOTICE.txt.
+本许可**不**适用于第三方题目目录。题目陈述的版权归原作者，按各自许可
+（CC BY-SA 4.0 / 3.0、Apache-2.0、CC0）提供，详见 NOTICE.txt。
+
+2. NO LICENCE GRANTED / 未授予任何许可
+---------------------------------------------------------
+No permission is granted to copy, reproduce, modify, adapt, translate, merge,
+publish, distribute, sublicense, sell, rent, host, or create derivative works
+from this software, in whole or in part, without the prior written permission
+of the copyright holder.
+未经版权人事先书面许可，不得复制、再现、修改、改编、翻译、合并、发布、
+分发、再许可、出售、出租、托管本软件，也不得基于本软件制作衍生作品
+（无论全部还是部分）。
+
+No patent, trademark or other intellectual-property licence is granted,
+expressly or by implication, estoppel or otherwise.
+不授予任何专利、商标或其他知识产权许可（无论是明示、默示还是禁止反言）。
+
+3. VISIBILITY IS NOT PERMISSION / 可见不等于授权
+---------------------------------------------------------
+This is a client-side web application. The code that runs in a visitor's
+browser is technically readable by that visitor for as long as they can load
+the page. That technical fact is NOT a licence, and it does not place this
+software in the public domain. Reading, saving, decompiling, unminifying or
+reusing it beyond what applicable law (such as fair use / statutory
+exceptions) requires to be allowed is prohibited.
+本站是客户端 Web 应用，访客在能加载页面的前提下，技术上可以读到在浏览器中
+运行的代码。这一技术事实**不构成许可**，也不代表本软件进入公有领域。除法律
+强制允许的例外（如合理使用/法定例外）之外，读取、保存、反编译、反混淆或
+再利用本代码均被禁止。
+
+4. NO WARRANTY / 免责
+---------------------------------------------------------
+The software is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose and non-infringement. In no event shall the
+copyright holder be liable for any claim, damages or other liability arising
+from, out of or in connection with the software or its use.
+本软件按「原样」提供，不附带任何明示或默示担保，包括但不限于适销性、
+特定用途适用性与不侵权担保。版权人不对因本软件或其使用产生的任何索赔、
+损害或其他责任承担责任。
+
+5. PERMISSION REQUESTS / 授权申请
+---------------------------------------------------------
+To request permission, or to report an unauthorised copy, contact the
+maintainer via the address shown on the site ("联系我 / Contact me").
+申请授权，或举报未经许可的复制，请通过站内「联系我 / Contact me」联系维护者。
+
+---------------------------------------------------------
+Note for re-users of the catalogue: the ShareAlike obligation of CC BY-SA
+applies to the derived catalogue dataset. It does not convert this proprietary
+source code into an open-source work, and it does not grant any right to reuse
+the code. 关于目录再利用：CC BY-SA 的相同方式共享义务适用于衍生目录数据集，
+不会使本专有源码变成开源作品，也不授予任何复用代码的权利。

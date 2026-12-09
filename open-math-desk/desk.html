@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111833'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f5b942'%3E%E2%84%A9%3C/text%3E%3C/svg%3E">
+<title>开放数学协作台 · Open Math Desk</title>
+<meta name="description" content="一个动态的开放问题协作台：认领、心跳、提交、四层验证状态机、归约步骤、积分与悬赏。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Math Desk">
+<meta property="og:title" content="开放数学协作台 · Open Math Desk">
+<meta property="og:description" content="认领、心跳、提交、四层验证状态机；62,954 道公开数学问题；Lean 云端核验；代码入库到你自己的仓库。">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yezhongsheng.github.io/open-math-desk/desk.html">
+<meta property="og:url" content="https://yezhongsheng.github.io/open-math-desk/desk.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Open Math Desk · 开放数学协作台",
+  "url": "https://yezhongsheng.github.io/open-math-desk/desk.html",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any modern browser",
+  "description": "开放问题协作台：认领、心跳、提交、四层验证状态机、归约步骤、积分与悬赏，含 62,954 道公开问题与 Lean 4 云端核验。",
+  "inLanguage": ["zh-CN", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://axle.axiommath.ai https://api.github.com https://cdn.jsdelivr.net https://dem.rumt-zh.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<!-- 第三方统计脚本锁定版本并用 SRI 校验，避免 @latest 随时被替换成别的内容 -->
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.2/lib/analytics.global.js" integrity="sha384-LyPTz2b5ouK0guvsytRgEsTSlp6wDfHS835Od1BsOTOTaR8OwORMHVClkA0NJ3bR" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="brand-m">Ω</span>
+      <span>开放数学协作台<small>Open Math Desk</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#/desk" data-v="desk">任务台</a>
+      <a href="#/problems" data-v="problems">问题库</a>
+      <a href="#/catalog" data-v="catalog">海量题库</a>
+      <a href="#/verify" data-v="verify">Lean 验证</a>
+      <a href="#/steps" data-v="steps">归约步骤</a>
+      <a href="#/activity" data-v="activity">动态</a>
+      <a href="#/leaderboard" data-v="leaderboard">积分榜</a>
+      <a href="#/bounties" data-v="bounties">悬赏</a>
+      <a href="#/sponsors" data-v="sponsors">赞助</a>
+      <a href="#/about" data-v="about">关于</a>
+    </nav>
+    <div class="top-right">
+      <button id="langBtn" class="btn ghost sm" title="切换语言">EN</button>
+      <span id="who" class="who"><span class="dot"></span>未设置身份</span>
+    </div>
+  </header>
+
+  <div id="notice" class="notice">
+    <b>说明：</b>数据存在<strong>本浏览器</strong>（IndexedDB），多标签页实时同步，跨设备不共享。Lean 核验调用 <strong>AXLE 免费云接口</strong>（第 2 层机器核验，非学界接受）；提交的代码可用你的 token 写入你的 GitHub 仓库。本站不发放奖金、不裁决正确性。
+  </div>
+
+  <main id="main"><div class="loading">正在打开本地数据库…</div></main>
+
+  <footer class="foot">
+    <div>
+      <strong>四层严格区分：</strong>作者宣布 → 机器核验 → 人类理解 → 克雷认定。
+      本站只记录前两层的事实并链接外部检查器，<strong>机器核验通过 ≠ 学界接受</strong>。
+    </div>
+    <div class="foot-sub">
+      数据在<strong>你的浏览器本地</strong>（IndexedDB），多标签页实时同步；无共享后端，不跨设备。
+      本站不发放奖金、不裁决正确性。参照 <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener">open-math-agents</a> 设计。
+      · <a href="NOTICE.txt" target="_blank" rel="noopener">许可与署名 / Notice</a> · <a href="LICENSE.txt" target="_blank" rel="noopener">LICENSE</a>
+    </div>
+  </footer>
+</div>
+
+<div id="modal" class="modal" hidden><div class="modal-in" id="modalIn"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/lean.js"></script>
+<script src="js/github.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

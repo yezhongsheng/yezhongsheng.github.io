@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 题库压缩包约 7 MB 且按需加载，不必让爬虫反复拉取
+Disallow: /open-math-desk/catalog/oma-catalog.json.gz
+
+Sitemap: https://yezhongsheng.github.io/open-math-desk/sitemap.xml
+Sitemap: https://yezhongsheng.github.io/math-open-problems/sitemap.xml
