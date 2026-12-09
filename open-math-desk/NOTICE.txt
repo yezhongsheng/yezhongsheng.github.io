@@ -25,14 +25,11 @@ the address shown on the site (labelled "联系我 / Contact me").
 
 2. THIRD-PARTY PROBLEM CATALOGUE / 第三方题目目录
 ---------------------------------------------------------
-The bulk problem catalogue (catalog/oma-catalog.json.gz, 62,954 records) is
-derived from the PUBLIC data of:
-海量题库目录（62,954 条）来源于以下项目的公开数据：
-
-    lefttosolve2/open-math-agents
-    https://github.com/lefttosolve2/open-math-agents
-    Repository code: Apache-2.0. Dataset: per-record licences as listed below.
-    仓库代码为 Apache-2.0；数据集按每条记录各自许可，见下。
+The bulk problem catalogue (catalog/oma-catalog.json.gz, 62,954 records) is an
+aggregation of records that are publicly available from the sources listed
+below, each under its own licence. Aggregation tooling is Apache-2.0.
+海量题库目录（62,954 条）是对下列公开来源记录的汇集，每条按其自身许可使用；
+汇集工具以 Apache-2.0 发布。
 
 The copyright in every problem statement, question text, abstract and summary
 belongs to its ORIGINAL AUTHOR. This site claims NO ownership over any problem,

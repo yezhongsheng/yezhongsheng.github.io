@@ -9,8 +9,8 @@ alive with heartbeats, submit a claim, and reduce hard problems into steps.
 Every action is logged so the record can be recomputed by anyone.
 
 HONEST BOUNDARY (read this first)
-- 37 curated problems PLUS a public catalogue of 62,954 problems imported from
-  open-math-agents (3,925 carry a formal Lean statement). We claim no ownership;
+- 37 curated problems PLUS a public catalogue of 62,954 problems aggregated from
+  public sources (3,925 carry a formal Lean statement). We claim no ownership;
   each record keeps its original source and licence.
 - Lean checking calls the public AXLE API (https://axle.axiommath.ai), anonymous,
   no key. It answers only layer 02 (machine check): whether Lean code compiles /
@@ -91,15 +91,15 @@ DATA MODEL (IndexedDB stores)
   bounties     bounty intentions (no money held)
   events       append-only audit log
   settings     identity, proposals, sponsors
-  catalog      public open-math-agents catalogue (read-only, on demand)
+  catalog      public problem catalogue (read-only, on demand)
   verifications  AXLE machine-check records (layer 02 facts only)
 
 LICENCE
 Site code: PROPRIETARY, all rights reserved, source not published (LICENSE.txt).
 Readable-in-browser is not a licence to copy or reuse the code.
-The bulk catalogue of 62,954 records is
-derived from the public open-math-agents dataset; copyright in each statement
-remains with its original author. EVERY catalogue card displays its original
+The bulk catalogue of 62,954 records
+aggregates publicly available records; copyright in each statement remains with
+its original author. EVERY catalogue card displays its original
 source and licence and links back to the original page. Applicable licences:
 CC BY-SA 4.0 / 3.0 (OEIS, Wikipedia, MathOverflow, Math.SE), Apache-2.0
 (formal-conjectures Lean statements), CC0 (arXiv metadata).
