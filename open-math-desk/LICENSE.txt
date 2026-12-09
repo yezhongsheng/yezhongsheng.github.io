@@ -54,11 +54,46 @@ from, out of or in connection with the software or its use.
 特定用途适用性与不侵权担保。版权人不对因本软件或其使用产生的任何索赔、
 损害或其他责任承担责任。
 
-5. PERMISSION REQUESTS / 授权申请
+5. PAID LICENSING / 有偿授权
 ---------------------------------------------------------
-To request permission, or to report an unauthorised copy, contact the
-maintainer via the address shown on the site ("联系我 / Contact me").
-申请授权，或举报未经许可的复制，请通过站内「联系我 / Contact me」联系维护者。
+Commercial use requires a prior written licence and payment of the agreed
+fee. This covers, without limitation: internal enterprise deployment,
+integration into a product or service, content republishing, provision as a
+data service, and inclusion in training corpora for machine-learning models.
+商业使用须事先取得书面授权并支付约定授权费。范围包括但不限于：企业内部部署、
+集成进产品或服务、内容再发布、作为数据服务提供、纳入机器学习模型的训练语料。
+
+Academic research, classroom teaching and non-commercial personal study are
+normally licensed free of charge or at a nominal fee — write and describe your
+use, and you will get a written answer.
+学术研究、课堂教学与非商业个人学习通常免费或仅收取象征性费用——来信说明用途，
+会得到书面答复。
+
+Unlicensed commercial use constitutes infringement. The copyright holder
+reserves the right to pursue all available remedies and to claim damages,
+including reasonable enforcement costs and legal fees.
+未经许可的商业使用构成侵权。版权人保留采取一切法律救济并要求赔偿的权利，
+包括合理的维权支出与律师费。
+
+    Licensing / 授权联系
+    Email  18813061260@163.com
+    Phone  18813061260
+
+Please state: who you are, the intended use, the content scope, the term, and
+whether the use is monetised. 请说明：使用主体、具体用途、内容范围、期限、是否商业变现。
+
+6. PERMISSION REQUESTS AND INFRINGEMENT REPORTS / 授权申请与侵权举报
+---------------------------------------------------------
+To request permission, or to report an unauthorised copy, contact:
+申请授权，或举报未经许可的复制，请联系：
+    Email  18813061260@163.com
+    Phone  18813061260
+
+The full legal notice — covering copyright layers, prohibited conduct,
+permitted uses, disclaimers, limitation of liability, takedown procedure and
+governing law — is published at legal.html and forms part of these terms.
+完整法律声明——包含版权分层、禁止行为、允许使用、免责、责任限制、侵权处理流程与
+适用法律——发布于 legal.html，构成本条款的一部分。
 
 ---------------------------------------------------------
 Note for re-users of the catalogue: the ShareAlike obligation of CC BY-SA
