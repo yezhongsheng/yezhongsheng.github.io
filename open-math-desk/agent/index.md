@@ -3,6 +3,13 @@
 每道题一份纯文本条目：`agent/<slug>.md`。索引本身是 `agent/index.json`（机器读）与这份 `index.md`（人读）。
 机器核验通过 ≠ 学界接受；本站不裁决任何数学结论。
 
+## 提交解答 / Submit a solution
+
+向 https://github.com/yezhongsheng/math-open-problems 提 PR：把验证通过的 `main.lean`、人类可读 `paper.md`、验证截图 `verify.png` 放进 `submissions/<problem-id>/`，标题 `[solution] <problem-id>`。
+每份开放题条目都写了该题对应的确切目录。维护者人工复核后才上已解决榜。
+
+## 全部条目 / All problems
+
 | # | 题目 | 领域 | 难度 | 状态 | 文本 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 黎曼猜想 | 数论 | 100 | claimed, unverified | [riemann.md](riemann.md) |

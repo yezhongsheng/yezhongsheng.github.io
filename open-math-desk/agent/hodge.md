@@ -1,7 +1,7 @@
 # 霍奇猜想 / Hodge Conjecture
 
 <!-- omd:agent
-{"id":"hodge","slug":"hodge","title":"霍奇猜想","title_en":"Hodge Conjecture","field":"代数几何","field_en":"","difficulty":92,"status":"open","lean":true,"page":"https://yezhongsheng.github.io/open-math-desk/index.html#/p/hodge","md":"https://yezhongsheng.github.io/open-math-desk/agent/hodge.md","updated":"2026-12-09"}
+{"id":"hodge","slug":"hodge","title":"霍奇猜想","title_en":"Hodge Conjecture","field":"代数几何","field_en":"","difficulty":92,"status":"open","lean":true,"page":"https://yezhongsheng.github.io/open-math-desk/index.html#/p/hodge","md":"https://yezhongsheng.github.io/open-math-desk/agent/hodge.md","updated":"2026-12-10"}
 -->
 
 - id: `hodge`
@@ -13,7 +13,7 @@
 - 第三方奖金 / Third-party prize: 100 万美元（本站不发放、不抽成）
 - 页面 / Page: https://yezhongsheng.github.io/open-math-desk/index.html#/p/hodge
 - 纯文本 / This file: https://yezhongsheng.github.io/open-math-desk/agent/hodge.md
-- 生成日期 / Generated: 2026-12-09
+- 生成日期 / Generated: 2026-12-10
 
 ## 陈述 / Statement
 
@@ -30,6 +30,19 @@ OpenAI 的手稿给出 CM 阿贝尔簇的有理霍奇猜想证明（未形式化
 ## 出处 / Sources
 
 - 克雷千禧年
+
+## 提交解答 / How to submit a solution
+
+把下面三样东西放进仓库 https://github.com/yezhongsheng/math-open-problems 的 `submissions/hodge/` 目录，然后开一个 PR（标题 `[solution] hodge`）：
+
+- `main.lean`：完整、自洽的 Lean 4 文件（`import Mathlib`、定理 `main`、无 `sorry`/`admit`/`axiom`/`unsafe`），必须先通过云端核验。
+- `paper.md`：人类可读说明——准确命题、思路、关键引理、Lean 文件如何对应、局限与保留。
+- `verify.png`：验证通过的截图，需能看到 request id、Lean 环境与通过结果。
+
+Fork 仓库 → 新建该目录 → 提交 PR；不要直接推 `main`、不要改题库数据。维护者人工复核确认对应题面后才上已解决榜。
+机器核验通过 ≠ 学界接受；四层（作者宣布 / 机器核验 / 人类理解 / 学界接受）不合并。
+
+Submit a PR to https://github.com/yezhongsheng/math-open-problems with `submissions/hodge/` containing `main.lean` (full checked code), `paper.md` (human-readable proof) and `verify.png` (screenshot of the passing check). A machine check is layer 02 only; the maintainer reviews by hand before the solved board.
 
 ## 使用条款 / Terms
 

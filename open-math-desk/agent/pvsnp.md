@@ -1,7 +1,7 @@
 # P 对 NP 问题 / P versus NP
 
 <!-- omd:agent
-{"id":"pvsnp","slug":"pvsnp","title":"P 对 NP 问题","title_en":"P versus NP","field":"理论计算机","field_en":"","difficulty":83,"status":"open","lean":true,"page":"https://yezhongsheng.github.io/open-math-desk/index.html#/p/pvsnp","md":"https://yezhongsheng.github.io/open-math-desk/agent/pvsnp.md","updated":"2026-12-09"}
+{"id":"pvsnp","slug":"pvsnp","title":"P 对 NP 问题","title_en":"P versus NP","field":"理论计算机","field_en":"","difficulty":83,"status":"open","lean":true,"page":"https://yezhongsheng.github.io/open-math-desk/index.html#/p/pvsnp","md":"https://yezhongsheng.github.io/open-math-desk/agent/pvsnp.md","updated":"2026-12-10"}
 -->
 
 - id: `pvsnp`
@@ -13,7 +13,7 @@
 - 第三方奖金 / Third-party prize: 100 万美元（本站不发放、不抽成）
 - 页面 / Page: https://yezhongsheng.github.io/open-math-desk/index.html#/p/pvsnp
 - 纯文本 / This file: https://yezhongsheng.github.io/open-math-desk/agent/pvsnp.md
-- 生成日期 / Generated: 2026-12-09
+- 生成日期 / Generated: 2026-12-10
 
 ## 陈述 / Statement
 
@@ -30,6 +30,19 @@ P vs NP 本身没有（也不可能有直接的）形式化证明可被完成—
 ## 出处 / Sources
 
 - 克雷千禧年
+
+## 提交解答 / How to submit a solution
+
+把下面三样东西放进仓库 https://github.com/yezhongsheng/math-open-problems 的 `submissions/pvsnp/` 目录，然后开一个 PR（标题 `[solution] pvsnp`）：
+
+- `main.lean`：完整、自洽的 Lean 4 文件（`import Mathlib`、定理 `main`、无 `sorry`/`admit`/`axiom`/`unsafe`），必须先通过云端核验。
+- `paper.md`：人类可读说明——准确命题、思路、关键引理、Lean 文件如何对应、局限与保留。
+- `verify.png`：验证通过的截图，需能看到 request id、Lean 环境与通过结果。
+
+Fork 仓库 → 新建该目录 → 提交 PR；不要直接推 `main`、不要改题库数据。维护者人工复核确认对应题面后才上已解决榜。
+机器核验通过 ≠ 学界接受；四层（作者宣布 / 机器核验 / 人类理解 / 学界接受）不合并。
+
+Submit a PR to https://github.com/yezhongsheng/math-open-problems with `submissions/pvsnp/` containing `main.lean` (full checked code), `paper.md` (human-readable proof) and `verify.png` (screenshot of the passing check). A machine check is layer 02 only; the maintainer reviews by hand before the solved board.
 
 ## 使用条款 / Terms
 
