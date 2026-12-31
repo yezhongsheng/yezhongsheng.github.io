@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ZERO HOUR: NEON ARENA (Free HTML5 Edition)</title>
+  
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="view"></canvas>
+    <div id="scanlines"></div>
+    <div id="slowmo-fx"></div>
+    <div id="damage-fx"></div>
+
+    
+    <div id="hud" class="hidden">
+      <div class="hud-tl panel">
+        <div class="bar-row"><span class="bar-label">HP ARMOR</span><div class="bar"><div id="hp-fill" class="fill hp"></div></div><span id="hp-text" class="bar-val">100/100</span></div>
+        <div class="bar-row"><span class="bar-label">SHD SHIELD</span><div class="bar"><div id="shd-fill" class="fill shd"></div></div><span id="shd-text" class="bar-val">0/0</span></div>
+        <div class="bar-row"><span class="bar-label">CHRONO</span><div class="bar"><div id="chrono-fill" class="fill chrono"></div></div><span id="chrono-text" class="bar-val">100%</span></div>
+        <div id="dash-indicator">DASH READY [SPACE]</div>
+      </div>
+
+      <div class="hud-tc">
+        <div id="wave-label">WAVE 01</div>
+        <div id="score-label">0</div>
+        <div id="combo-label" class="hidden">x2 COMBO</div>
+        <div id="boss-wrap" class="hidden">
+          <div id="boss-name">⚠ CORE SENTINEL</div>
+          <div class="boss-bar"><div id="boss-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-tr panel">
+        <div class="stat-line"><span>LEVEL</span><b id="lvl-label">1</b></div>
+        <div class="xp-bar"><div id="xp-fill"></div></div>
+        <div class="stat-line"><span>KILLS</span><b id="kills-label">0</b></div>
+        <div class="stat-line"><span>TIME</span><b id="time-label">00:00</b></div>
+        <div class="mini-keys">WASD Move · Mouse Aim · LMB Fire<br>SHIFT Bullet Time · SPACE Dash · Q Swap · P Pause</div>
+      </div>
+
+      <div id="hud-bl">
+        <div id="char-name" class="char-badge">🛡️ VANGUARD · ZERO</div>
+        <div id="weapon-bar">
+          <div id="w-slot-a" class="w-slot active">🔫 Pulse Rifle MK-I</div>
+          <div id="w-slot-b" class="w-slot">🔫 Pulse Rifle MK-I</div>
+          <div class="w-hint">[Q] SWAP</div>
+        </div>
+      </div>
+      <div id="hud-wallet" class="hud-wallet"></div>
+      <div id="fps-label" class="hidden">60 FPS</div>
+
+      <div id="chips"></div>
+      <div id="wave-banner" class="hidden"></div>
+      <div id="hint-toast" class="hidden"></div>
+    </div>
+
+    <div id="crosshair" class="hidden"><span></span><span></span><span></span><span></span></div>
+    <div id="toasts"></div>
+
+    
+    <div id="screen-title" class="overlay">
+      <div id="title-wallet" class="wallet-pill"></div>
+      <div class="title-wrap">
+        <div class="eyebrow">// SYSTEM ONLINE · 2099 · SECTOR 07</div>
+        <h1 class="logo">ZERO HOUR</h1>
+        <div class="logo-en">Z E R O &nbsp; H O U R &nbsp;: &nbsp; N E O N &nbsp; A R E N A</div>
+        <p class="tagline">Bend time. Shatter bullet hell. A 3D neon roguelite arena shooter with 5 pilots, 6 weapons, 8 permanent upgrade lines, revives and in-run supply.</p>
+        <div class="menu-btns">
+          <button class="btn primary" data-act="start">START RUN <small>START RUN</small></button>
+          <button class="btn gold" data-act="daily">DAILY SEED <small>DAILY SEED</small></button>
+          <button class="btn cyan" data-act="shop">ARSENAL <small>ARSENAL &amp; SHOP</small></button>
+        </div>
+        <div class="menu-btns sub-btns">
+          <button class="btn mini" data-act="loadout">LOADOUT &amp; BOOSTS <small>LOADOUT</small></button>
+          
+          <button class="btn mini" data-act="settings">SETTINGS <small>PERFORMANCE</small></button>
+          <button class="btn mini" data-act="achievements">ACHIEVEMENTS <small>STEAM</small></button>
+        </div>
+        <div class="controls-grid">
+          <div><kbd>W A S D</kbd> Move</div>
+          <div><kbd>Mouse</kbd> Aim / <kbd>LMB</kbd> Fire</div>
+          <div><kbd>SHIFT</kbd> Bullet Time</div>
+          <div><kbd>SPACE</kbd> Dash Shockwave</div>
+          <div><kbd>Q</kbd> Primary / Secondary Weapon</div>
+          <div><kbd>B</kbd> FIELD SUPPLY · <kbd>R</kbd> CORE REVIVE</div>
+          <div><kbd>P / ESC</kbd> Pause · <kbd>M</kbd> Mute · Gamepad Ready</div>
+        </div>
+        <div id="title-best" class="best-line">BEST SCORE 0 · STEAM-READY BUILD</div>
+      </div>
+    </div>
+
+    
+    <div id="screen-upgrade" class="overlay hidden">
+      <div class="upgrade-wrap">
+        <div class="upgrade-title">★ SYSTEM OVERLOAD · CHOOSE AN UPGRADE ★</div>
+        <div class="upgrade-sub">LEVEL UP · CHOOSE 1 OF 3 (Click / Press 1 2 3)</div>
+        <div id="upgrade-cards" class="cards"></div>
+        <button id="btn-reroll" class="meta-btn gold hidden">🎲 Reroll Upgrade</button>
+      </div>
+    </div>
+
+    
+    <div id="screen-revive" class="overlay hidden">
+      <div class="simple-wrap revive-wrap">
+        <div class="eyebrow danger">// CRITICAL FAILURE · MECH DESTROYED</div>
+        <h2>EMERGENCY REBOOT PROTOCOL</h2>
+        <p class="revive-sub">Spend CORE to revive in place with full HP, keeping wave, score and build</p>
+        <div id="revive-info" class="revive-stats"></div>
+        <div id="revive-price" class="revive-price"></div>
+        <div id="revive-wallet" class="revive-wallet"></div>
+        <div class="menu-btns">
+          <button id="btn-revive" class="btn gold" data-act="revive">EMERGENCY REBOOT [R]</button>
+          
+        </div>
+        <button class="btn mini" data-act="giveup">END RUN & SUBMIT [E]</button>
+      </div>
+    </div>
+
+    
+    <div id="screen-supply" class="overlay hidden">
+      <div class="supply-wrap">
+        <div class="upgrade-title">⚡ FIELD SUPPLY</div>
+        <div class="upgrade-sub">Press [B] anytime in combat · Instant effects · Balance: <span id="supply-wallet"></span></div>
+        <div id="supply-grid" class="supply-grid"></div>
+        <button class="btn mini" data-act="supply-close">BACK TO COMBAT [B / ESC]</button>
+      </div>
+    </div>
+
+    
+    <div id="screen-pause" class="overlay hidden">
+      <div class="simple-wrap">
+        <h2>PROTOCOL PAUSED</h2>
+        <div class="menu-btns">
+          <button class="btn cyan" data-act="resume">RESUME <small>RESUME</small></button>
+          <button class="btn primary" data-act="menu">MAIN MENU <small>MAIN MENU</small></button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="screen-gameover" class="overlay hidden">
+      <div class="simple-wrap">
+        <div class="eyebrow danger">// CONNECTION LOST</div>
+        <h2>MECH DESTROYED</h2>
+        <div id="go-score" class="go-score">0</div>
+        <div id="go-stats" class="go-stats"></div>
+        <div class="menu-btns">
+          <button class="btn primary" data-act="retry">REDEPLOY <small>RETRY</small></button>
+          <button class="btn cyan" data-act="menu">MAIN MENU <small>MENU</small></button>
+          <button class="btn gold" data-act="shop">ARSENAL <small>UPGRADE</small></button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="screen-achievements" class="overlay hidden">
+      <div class="ach-wrap">
+        <h2>★ STEAM ACHIEVEMENTS ★</h2>
+        <div id="ach-count" class="upgrade-sub"></div>
+        <div id="ach-list" class="ach-grid"></div>
+        <button class="btn cyan small-btn" data-act="menu">BACK</button>
+      </div>
+    </div>
+
+    
+    <div id="screen-meta" class="overlay hidden">
+      <div class="meta-panel">
+        <div class="meta-header">
+          <div class="meta-brand">⚡ ZERO HOUR <small>ARSENAL TERMINAL</small></div>
+          <div id="meta-wallet" class="wallet-pill"></div>
+          <button id="meta-close" class="meta-close" title="MAIN MENU">✕ BACK</button>
+        </div>
+        <div id="meta-tabs" class="meta-tabs"></div>
+        <div id="meta-body" class="meta-body"></div>
+      </div>
+    </div>
+
+    
+    <div id="pay-modal" class="pay-modal hidden">
+      <div class="pay-box">
+        <div class="pay-title">TOPUP & PAYMENTS</div>
+        <div id="pay-tier" class="pay-tier"></div>
+        <div id="pay-core" class="pay-core"></div>
+        <div id="pay-warn" class="pay-warn"></div>
+        <div id="pay-qr-box" class="pay-qr-box"></div>
+        <div id="pay-order-id" class="pay-order-id"></div>
+        <div id="pay-status" class="pay-status"></div>
+        <div class="pay-btns">
+          <button id="pay-cancel" class="meta-btn">CANCEL</button>
+          <button id="pay-copy" class="meta-btn hidden">Copy payment link</button>
+          <button id="pay-mark" class="meta-btn gold hidden">I Have Paid</button>
+          <button id="pay-confirm" class="meta-btn gold">CONFIRM PAYMENT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.ZH_IAA_MODE = true;</script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/steam.js"></script>
+  <script src="src/catalog.js"></script>
+  <script src="src/meta.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>

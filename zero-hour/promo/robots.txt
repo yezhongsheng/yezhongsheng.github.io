@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zero-hour-promo.app.workbuddy.host/sitemap.xml?sharecode=ZUVWPNE4JU

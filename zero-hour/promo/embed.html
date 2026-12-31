@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零时协议 · 嵌入组件（一行代码把游戏嵌进你的网站）</title>
+<meta name="description" content="把《零时协议 ZERO HOUR: NEON ARENA》用一行 iframe 嵌入博客、论坛、导航站或 QQ 群公告页，访客原地开玩。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root { --pink:#ff2e7e; --cyan:#00e5ff; --gold:#ffd166; --green:#45f2a1; --bg:#050514; --panel:rgba(12,12,32,.82); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:#fff; font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif; }
+  a { color:var(--cyan); }
+  .bgfx { position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(circle at 82% 10%,rgba(255,46,126,.22),transparent 42%),radial-gradient(circle at 10% 75%,rgba(0,229,255,.16),transparent 45%),linear-gradient(180deg,#050514,#120726 60%,#050514); }
+  .wrap { position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:22px 22px 70px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+  .brand { font:900 18px monospace; letter-spacing:3px; color:var(--cyan); }
+  .brand b { color:var(--pink); }
+  .btn { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border-radius:8px; font-weight:800;
+    border:1.5px solid var(--cyan); background:rgba(10,14,36,.85); color:#fff; padding:9px 16px; font-size:13px; transition:.15s; text-decoration:none; }
+  .btn:hover { box-shadow:0 0 20px rgba(0,229,255,.5); transform:translateY(-2px); }
+  .btn.p { border-color:var(--pink); background:linear-gradient(135deg,#ff2e7e,#b3125c); }
+  .btn.g { border-color:var(--gold); color:var(--gold); }
+  .btn.g:active { transform:scale(.97); }
+  h1 { font-size:clamp(26px,4vw,40px); margin:4px 0 6px; letter-spacing:2px; }
+  .sub { color:rgba(255,255,255,.62); font-size:13px; margin-bottom:24px; line-height:1.7; }
+  .card { background:var(--panel); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:20px 22px; margin-bottom:20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .tip { margin:0 0 12px; font-size:12px; color:var(--gold); line-height:1.7; }
+  pre { margin:0; white-space:pre-wrap; word-break:break-all; background:rgba(0,0,0,.45); border:1px dashed rgba(0,229,255,.3);
+    border-radius:9px; padding:14px; font:12.5px/1.75 Consolas,'Courier New',monospace; color:#dff6ff; }
+  .code-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
+  .frame-box { background:#000; border:2px solid rgba(0,229,255,.4); border-radius:14px; overflow:hidden; box-shadow:0 0 44px rgba(255,46,126,.28); }
+  .frame-box iframe { display:block; width:100%; height:560px; border:0; background:#050514; }
+  .demo-note { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; font-size:12px; color:rgba(255,255,255,.55); }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--pink); color:#fff;
+    padding:11px 20px; border-radius:8px; font-weight:800; box-shadow:0 0 26px var(--pink); z-index:99; }
+  @media(max-width:700px){ .frame-box iframe{height:420px;} }
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">ZERO<b>HOUR</b> // EMBED WIDGET</div>
+    <a class="btn" href="index.html">← 返回推广页</a>
+  </header>
+  <h1>嵌入组件</h1>
+  <div class="sub">把游戏挂到你的博客、论坛、导航站、QQ 群公告页或网页作品集里，访客不用跳转就能原地开玩。下面代码直接复制粘贴即可。</div>
+
+  <div class="frame-box">
+    <iframe id="demo" src="https://zero-hour-html5.app.workbuddy.host/?sharecode=DP67ZVTP6Q" title="零时协议 ZERO HOUR: NEON ARENA" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="demo-note"><span>↑ 实时嵌入效果（16:9 自适应宽度，可全屏）</span><a href="https://zero-hour-html5.app.workbuddy.host/?sharecode=DP67ZVTP6Q" target="_blank">在新窗口打开 ↗</a></div>
+
+  <div style="height:22px"></div>
+
+  <div class="card">
+    <div class="code-head"><h3>方式一 · 自适应 iframe（推荐，中文免费版）</h3><button class="btn p" onclick="copyCode('code-zh', this)">⧉ 复制代码</button></div>
+    <p class="tip">粘贴到支持 HTML 的地方（个人博客、自建站、WordPress 自定义 HTML 块、论坛允许 HTML 的版块）。宽度自动撑满容器，高度按 16:9 计算。</p>
+    <pre id="code-zh"></pre>
+  </div>
+
+  <div class="card">
+    <div class="code-head"><h3>方式二 · 自适应 iframe（英文版，适合国际站点）</h3><button class="btn p" onclick="copyCode('code-en', this)">⧉ 复制代码</button></div>
+    <p class="tip">Global Edition，全英文界面，适合 Reddit 侧栏、海外博客、Discord 频道置顶页等。</p>
+    <pre id="code-en"></pre>
+  </div>
+
+  <div class="card">
+    <div class="code-head"><h3>方式三 · 按钮挂件（只支持 Markdown / BBCode 的社区）</h3><button class="btn p" onclick="copyCode('code-btn', this)">⧉ 复制代码</button></div>
+    <p class="tip">很多社区不允许 iframe，但允许外链图片和链接。把下面这段放进帖子正文，会显示一个霓虹按钮，点击直达游戏。</p>
+    <pre id="code-btn"></pre>
+    <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.55);">效果预览：</div>
+    <div style="margin-top:8px;"><a id="btn-preview" target="_blank" style="display:inline-block;padding:13px 26px;border-radius:10px;font-weight:900;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#ff2e7e,#7b2cff);border:2px solid #00e5ff;box-shadow:0 0 24px rgba(255,46,126,.55);">▶ 立即开玩《零时协议 ZERO HOUR》</a></div>
+  </div>
+
+  <div class="card">
+    <div class="code-head"><h3>方式四 · 直接分享链接（最省事）</h3><button class="btn p" onclick="copyCode('code-link', this)">⧉ 复制链接</button></div>
+    <p class="tip">大多数聊天软件、论坛、社交平台只需要一个链接。中文用户发免费版，英文用户发 Global Edition。</p>
+    <pre id="code-link"></pre>
+  </div>
+</div>
+
+<script>
+const FREE = 'https://zero-hour-html5.app.workbuddy.host/?sharecode=DP67ZVTP6Q';
+const GLOBAL = 'https://zero-hour-global.app.workbuddy.host/?sharecode=AOHRAKONDN';
+
+function iframeSnippet(url, title) {
+  return '<div style="position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 0 40px rgba(255,46,126,.35);">\n' +
+    '  <iframe src="' + url + '" title="' + title + '" loading="lazy" allowfullscreen\n' +
+    '    style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#050514;"></iframe>\n' +
+    '</div>';
+}
+const BTN = '<a href="' + FREE + '" target="_blank" rel="noopener" style="display:inline-block;padding:13px 26px;border-radius:10px;font-weight:900;font-size:16px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#ff2e7e,#7b2cff);border:2px solid #00e5ff;box-shadow:0 0 24px rgba(255,46,126,.55);">▶ 立即开玩《零时协议 ZERO HOUR》</a>';
+
+document.getElementById('code-zh').textContent = iframeSnippet(FREE, '零时协议 ZERO HOUR: NEON ARENA');
+document.getElementById('code-en').textContent = iframeSnippet(GLOBAL, 'ZERO HOUR: NEON ARENA');
+document.getElementById('code-btn').textContent = BTN;
+document.getElementById('code-link').textContent = '中文免费版：' + FREE + '\n英文国际版：' + GLOBAL;
+document.getElementById('btn-preview').href = FREE;
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  fallbackCopy(text); return Promise.resolve();
+}
+function fallbackCopy(text) {
+  const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+}
+function copyCode(id, btn) {
+  const code = document.getElementById(id).textContent;
+  copyText(code).then(() => {
+    const old = btn.textContent; btn.textContent = '✓ 已复制';
+    setTimeout(() => btn.textContent = old, 1800);
+    toast('代码已复制，粘贴到你的网站即可');
+  });
+}
+function toast(msg) {
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2400);
+}
+</script>
+</body>
+</html>

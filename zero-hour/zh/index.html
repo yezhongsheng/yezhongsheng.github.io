@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>零时协议 · ZERO HOUR: NEON ARENA（HTML5 免费版）</title>
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="view"></canvas>
+    <div id="scanlines"></div>
+    <div id="slowmo-fx"></div>
+    <div id="damage-fx"></div>
+
+    <!-- 战斗 HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-tl panel">
+        <div class="bar-row"><span class="bar-label">HP 装甲</span><div class="bar"><div id="hp-fill" class="fill hp"></div></div><span id="hp-text" class="bar-val">100/100</span></div>
+        <div class="bar-row"><span class="bar-label">SHD 护盾</span><div class="bar"><div id="shd-fill" class="fill shd"></div></div><span id="shd-text" class="bar-val">0/0</span></div>
+        <div class="bar-row"><span class="bar-label">chrono 时停</span><div class="bar"><div id="chrono-fill" class="fill chrono"></div></div><span id="chrono-text" class="bar-val">100%</span></div>
+        <div id="dash-indicator">DASH 就绪 [SPACE]</div>
+      </div>
+
+      <div class="hud-tc">
+        <div id="wave-label">WAVE 01</div>
+        <div id="score-label">0</div>
+        <div id="combo-label" class="hidden">x2 COMBO</div>
+        <div id="boss-wrap" class="hidden">
+          <div id="boss-name">⚠ CORE SENTINEL</div>
+          <div class="boss-bar"><div id="boss-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-tr panel">
+        <div class="stat-line"><span>LEVEL</span><b id="lvl-label">1</b></div>
+        <div class="xp-bar"><div id="xp-fill"></div></div>
+        <div class="stat-line"><span>KILLS</span><b id="kills-label">0</b></div>
+        <div class="stat-line"><span>TIME</span><b id="time-label">00:00</b></div>
+        <div class="mini-keys">WASD 移动 · 鼠标瞄准 · 左键射击<br>SHIFT 子弹时间 · SPACE 冲刺 · Q 换枪 · P 暂停</div>
+      </div>
+
+      <div id="hud-bl">
+        <div id="char-name" class="char-badge">🛡️ 先锋 · 零号</div>
+        <div id="weapon-bar">
+          <div id="w-slot-a" class="w-slot active">🔫 脉冲步枪 MK-I</div>
+          <div id="w-slot-b" class="w-slot">🔫 脉冲步枪 MK-I</div>
+          <div class="w-hint">[Q] 切换</div>
+        </div>
+      </div>
+      <div id="hud-wallet" class="hud-wallet"></div>
+      <div id="fps-label" class="hidden">60 FPS</div>
+
+      <div id="chips"></div>
+      <div id="wave-banner" class="hidden"></div>
+      <div id="hint-toast" class="hidden"></div>
+    </div>
+
+    <div id="crosshair" class="hidden"><span></span><span></span><span></span><span></span></div>
+    <div id="toasts"></div>
+
+    <!-- 标题 -->
+    <div id="screen-title" class="overlay">
+      <div id="title-wallet" class="wallet-pill"></div>
+      <div class="title-wrap">
+        <div class="eyebrow">// SYSTEM ONLINE · 2099 · SECTOR 07</div>
+        <h1 class="logo">零时协议</h1>
+        <div class="logo-en">Z E R O &nbsp; H O U R &nbsp;: &nbsp; N E O N &nbsp; A R E N A</div>
+        <p class="tagline">操控时间，碾碎弹幕。3D 霓虹竞技场肉鸽射击 · 5 角色 / 6 武器 / 8 套永久装备 / 复活与局内补给</p>
+        <div class="menu-btns">
+          <button class="btn primary" data-act="start">开始协议 <small>START RUN</small></button>
+          <button class="btn gold" data-act="daily">每日挑战 <small>DAILY SEED</small></button>
+          <button class="btn cyan" data-act="shop">军械库 <small>ARSENAL &amp; SHOP</small></button>
+        </div>
+        <div class="menu-btns sub-btns">
+          <button class="btn mini" data-act="loadout">战备 &amp; 增益 <small>LOADOUT</small></button>
+          <button class="btn mini gold" data-act="topup">充值中心 <small>TOPUP</small></button>
+          <button class="btn mini" data-act="settings">性能设置 <small>PERFORMANCE</small></button>
+          <button class="btn mini" data-act="achievements">成就墙 <small>STEAM</small></button>
+        </div>
+        <div class="controls-grid">
+          <div><kbd>W A S D</kbd> 移动</div>
+          <div><kbd>鼠标</kbd> 瞄准 / <kbd>左键</kbd> 射击</div>
+          <div><kbd>SHIFT</kbd> 子弹时间</div>
+          <div><kbd>SPACE</kbd> 冲刺冲击波</div>
+          <div><kbd>Q</kbd> 切换主 / 副武器</div>
+          <div><kbd>B</kbd> 战术补给站 · <kbd>R</kbd> 晶核复活</div>
+          <div><kbd>P / ESC</kbd> 暂停 · <kbd>M</kbd> 静音 · 支持手柄</div>
+        </div>
+        <div id="title-best" class="best-line">BEST SCORE 0 · STEAM-READY BUILD</div>
+      </div>
+    </div>
+
+    <!-- 升级三选一 -->
+    <div id="screen-upgrade" class="overlay hidden">
+      <div class="upgrade-wrap">
+        <div class="upgrade-title">★ 系统过载 · 选择强化模块 ★</div>
+        <div class="upgrade-sub">LEVEL UP · CHOOSE 1 OF 3 (点击 / 按 1 2 3)</div>
+        <div id="upgrade-cards" class="cards"></div>
+        <button id="btn-reroll" class="meta-btn gold hidden">🎲 重抽三选一</button>
+      </div>
+    </div>
+
+    <!-- 死亡复活 -->
+    <div id="screen-revive" class="overlay hidden">
+      <div class="simple-wrap revive-wrap">
+        <div class="eyebrow danger">// CRITICAL FAILURE · 机甲损毁</div>
+        <h2>紧急重启协议</h2>
+        <p class="revive-sub">消耗晶核原地满血复活，保留当前波次、分数与全部强化构筑</p>
+        <div id="revive-info" class="revive-stats"></div>
+        <div id="revive-price" class="revive-price"></div>
+        <div id="revive-wallet" class="revive-wallet"></div>
+        <div class="menu-btns">
+          <button id="btn-revive" class="btn gold" data-act="revive">紧急重启 [R]</button>
+          <button id="btn-quick-topup" class="btn cyan" data-act="quick-topup">快速充值 [T]</button>
+        </div>
+        <button class="btn mini" data-act="giveup">放弃本局并结算 [E]</button>
+      </div>
+    </div>
+
+    <!-- 局内战术补给站 -->
+    <div id="screen-supply" class="overlay hidden">
+      <div class="supply-wrap">
+        <div class="upgrade-title">⚡ 战术补给站 · FIELD SUPPLY</div>
+        <div class="upgrade-sub">战斗中按 [B] 随时打开 · 购买即时生效 · 当前余额 <span id="supply-wallet"></span></div>
+        <div id="supply-grid" class="supply-grid"></div>
+        <button class="btn mini" data-act="supply-close">返回战斗 [B / ESC]</button>
+      </div>
+    </div>
+
+    <!-- 暂停 -->
+    <div id="screen-pause" class="overlay hidden">
+      <div class="simple-wrap">
+        <h2>协议暂停</h2>
+        <div class="menu-btns">
+          <button class="btn cyan" data-act="resume">继续战斗 <small>RESUME</small></button>
+          <button class="btn primary" data-act="menu">返回标题 <small>MAIN MENU</small></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结算 -->
+    <div id="screen-gameover" class="overlay hidden">
+      <div class="simple-wrap">
+        <div class="eyebrow danger">// CONNECTION LOST</div>
+        <h2>机甲损毁</h2>
+        <div id="go-score" class="go-score">0</div>
+        <div id="go-stats" class="go-stats"></div>
+        <div class="menu-btns">
+          <button class="btn primary" data-act="retry">重新部署 <small>RETRY</small></button>
+          <button class="btn cyan" data-act="menu">返回标题 <small>MENU</small></button>
+          <button class="btn gold" data-act="shop">军械库 <small>UPGRADE</small></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 成就墙 -->
+    <div id="screen-achievements" class="overlay hidden">
+      <div class="ach-wrap">
+        <h2>★ STEAM 成就墙 ★</h2>
+        <div id="ach-count" class="upgrade-sub"></div>
+        <div id="ach-list" class="ach-grid"></div>
+        <button class="btn cyan small-btn" data-act="menu">返回</button>
+      </div>
+    </div>
+
+    <!-- 军械库 / 商城 / 充值 / 设置 -->
+    <div id="screen-meta" class="overlay hidden">
+      <div class="meta-panel">
+        <div class="meta-header">
+          <div class="meta-brand">⚡ ZERO HOUR <small>战备终端 / ARSENAL TERMINAL</small></div>
+          <div id="meta-wallet" class="wallet-pill"></div>
+          <button id="meta-close" class="meta-close" title="返回标题">✕ 返回</button>
+        </div>
+        <div id="meta-tabs" class="meta-tabs"></div>
+        <div id="meta-body" class="meta-body"></div>
+      </div>
+    </div>
+
+    <!-- 全局支付弹窗（商城 / 复活 / 补给站共用） -->
+    <div id="pay-modal" class="pay-modal hidden">
+      <div class="pay-box">
+        <div class="pay-title">充值与收款</div>
+        <div id="pay-tier" class="pay-tier"></div>
+        <div id="pay-core" class="pay-core"></div>
+        <div id="pay-warn" class="pay-warn"></div>
+        <div id="pay-qr-box" class="pay-qr-box"></div>
+        <div id="pay-order-id" class="pay-order-id"></div>
+        <div id="pay-status" class="pay-status"></div>
+        <div class="pay-btns">
+          <button id="pay-cancel" class="meta-btn">取消</button>
+          <button id="pay-copy" class="meta-btn hidden">复制支付链接</button>
+          <button id="pay-mark" class="meta-btn gold hidden">我已完成转账</button>
+          <button id="pay-confirm" class="meta-btn gold">确认支付</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.ZH_IAA_MODE = true;</script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/steam.js"></script>
+  <script src="src/catalog.js"></script>
+  <script src="src/meta.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>

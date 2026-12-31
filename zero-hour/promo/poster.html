@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零时协议 · 海报工坊（生成带二维码的推广海报）</title>
+<meta name="description" content="自定义标题、卖点、截图和链接，实时生成带扫码即玩二维码的《零时协议 ZERO HOUR》推广海报，一键下载 PNG。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root { --pink:#ff2e7e; --cyan:#00e5ff; --gold:#ffd166; --green:#45f2a1; --bg:#050514; --panel:rgba(12,12,32,.82); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:#fff; font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif; }
+  a { color:var(--cyan); }
+  .bgfx { position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(circle at 82% 10%,rgba(255,46,126,.22),transparent 42%),radial-gradient(circle at 10% 75%,rgba(0,229,255,.16),transparent 45%),linear-gradient(180deg,#050514,#120726 60%,#050514); }
+  .wrap { position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:22px 22px 70px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+  .brand { font:900 18px monospace; letter-spacing:3px; color:var(--cyan); }
+  .brand b { color:var(--pink); }
+  .btn { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border-radius:8px; font-weight:800;
+    border:1.5px solid var(--cyan); background:rgba(10,14,36,.85); color:#fff; padding:9px 16px; font-size:13px; transition:.15s; text-decoration:none; }
+  .btn:hover { box-shadow:0 0 20px rgba(0,229,255,.5); transform:translateY(-2px); }
+  .btn.p { border-color:var(--pink); background:linear-gradient(135deg,#ff2e7e,#b3125c); }
+  .btn.g { border-color:var(--gold); color:var(--gold); }
+  h1 { font-size:clamp(26px,4vw,40px); margin:4px 0 6px; letter-spacing:2px; }
+  .sub { color:rgba(255,255,255,.62); font-size:13px; margin-bottom:22px; }
+  .layout { display:grid; grid-template-columns:380px 1fr; gap:26px; align-items:start; }
+  .panel { background:var(--panel); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:18px; }
+  .panel label { display:block; font-size:12px; font-weight:800; color:var(--cyan); letter-spacing:1px; margin:12px 0 6px; }
+  .panel label:first-child { margin-top:0; }
+  .panel input, .panel select, .panel textarea { width:100%; background:#0b0d22; color:#fff; border:1px solid rgba(255,255,255,.18);
+    border-radius:8px; padding:9px 10px; font:13px/1.6 'Microsoft YaHei','PingFang SC',system-ui,sans-serif; outline:none; }
+  .panel input:focus, .panel select:focus, .panel textarea:focus { border-color:var(--cyan); box-shadow:0 0 0 2px rgba(0,229,255,.18); }
+  .panel textarea { resize:vertical; min-height:92px; }
+  .hint { font-size:11px; color:rgba(255,255,255,.5); margin-top:6px; line-height:1.6; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .stage { position:relative; display:flex; justify-content:center; }
+  .stage canvas { max-width:100%; max-height:78vh; border-radius:14px; border:1px solid rgba(0,229,255,.35);
+    box-shadow:0 0 50px rgba(255,46,126,.25); background:#050514; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--pink); color:#fff;
+    padding:11px 20px; border-radius:8px; font-weight:800; box-shadow:0 0 26px var(--pink); z-index:99; }
+  @media(max-width:900px){ .layout{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">ZERO<b>HOUR</b> // POSTER STUDIO</div>
+    <a class="btn" href="index.html">← 返回推广页</a>
+  </header>
+  <h1>海报工坊</h1>
+  <div class="sub">改标题、卖点、截图和链接，实时生成带「扫码即玩」二维码的推广海报，下载后直接发朋友圈 / 小红书 / 微博 / 抖音封面。</div>
+
+  <div class="layout">
+    <div class="panel">
+      <label>尺寸模板</label>
+      <select id="tpl">
+        <option value="xhs">3:4 竖版 · 1080×1440（小红书 / 朋友圈）</option>
+        <option value="square">1:1 方图 · 1080×1080（微博 / 群聊）</option>
+        <option value="story">9:16 竖屏 · 1080×1920（抖音 / 视频号）</option>
+      </select>
+      <label>头图（实机截图）</label>
+      <select id="hero">
+        <option value="shots/03_combat.png">03 · 弹幕战斗</option>
+        <option value="shots/02_arena.png">02 · 3D 竞技场</option>
+        <option value="shots/04_upgrade.png">04 · 三选一升级</option>
+        <option value="shots/06_v2_customization.png">06 · 角色与皮肤</option>
+        <option value="shots/01_title.png">01 · 标题界面</option>
+        <option value="cover.png">封面主视觉</option>
+      </select>
+      <label>主标题</label>
+      <input id="title" value="零时协议" maxlength="10">
+      <label>英文副标</label>
+      <input id="sub" value="ZERO HOUR : NEON ARENA" maxlength="40">
+      <label>一句话卖点</label>
+      <input id="tag" value="3D 霓虹肉鸽弹幕射击 · 浏览器打开即玩" maxlength="40">
+      <label>卖点列表（每行一条，最多 4 条）</label>
+      <textarea id="rows">SHIFT 子弹时间 · 全场弹幕减速到 24%
+SPACE 冲刺无敌 + 环形冲击波清屏
+14 种强化三选一 · 每 3 波打巨型 Boss
+5 机师 · 6 武器双持 · 8 套永久装备</textarea>
+      <label>底部标题</label>
+      <input id="cta" value="扫码即玩 · 免下载免登录" maxlength="24">
+      <label>底部小字（第一行）</label>
+      <input id="cta2" value="free in browser · no download · no login" maxlength="44">
+      <label>二维码链接</label>
+      <input id="url" value="https://zero-hour-html5.app.workbuddy.host/?sharecode=DP67ZVTP6Q">
+      <div class="hint">换英文版可填：https://zero-hour-global.app.workbuddy.host/?sharecode=AOHRAKONDN</div>
+      <div class="actions">
+        <button class="btn p" id="render">⟳ 重新生成</button>
+        <button class="btn g" id="download">⬇ 下载 PNG</button>
+      </div>
+    </div>
+    <div class="stage"><canvas id="cv"></canvas></div>
+  </div>
+</div>
+
+<script src="qrcode.min.js"></script>
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const C = { pink:'#ff2e7e', cyan:'#00e5ff', gold:'#ffd166', green:'#45f2a1', purple:'#c77dff', bgTop:[10,6,38], bgBot:[5,5,20] };
+
+const TPL = {
+  xhs:    { W:1080, H:1440, heroH:600, titleY:566, titleSize:128, subY:730, subSize:34, pillY:796, rowsY:902, rowGap:56, icon:44, rowSize:31, panel:[56,1168,1024,1400], panelTitle:40, story:false },
+  square: { W:1080, H:1080, heroH:470, titleY:436, titleSize:108, subY:574, subSize:30, pillY:0,   rowsY:664, rowGap:44, icon:36, rowSize:27, panel:[56,850,1024,1044],  panelTitle:36, story:false },
+  story:  { W:1080, H:1920, heroH:580, titleY:548, titleSize:136, subY:722, subSize:36, pillY:792, rowsY:898, rowGap:60, icon:46, rowSize:32, panel:[712,1160,1008,1498], panelTitle:38, story:true }
+};
+
+const IMG = new Image(); IMG.crossOrigin = 'anonymous';
+let loaded = false;
+function loadImg(src) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+}
+
+function rr(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function glowCircle(cx, cy, r, rgb, alpha) {
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+  g.addColorStop(0, 'rgba(' + rgb + ',' + alpha + ')');
+  g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+}
+
+function spaced(text, x, y, spacing) {
+  let cx = x;
+  for (const ch of text) { ctx.fillText(ch, cx, y); cx += ctx.measureText(ch).width + spacing; }
+}
+
+function icon(cx, cy, r, color, kind) {
+  ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(3, r * 0.28); ctx.lineCap = 'round';
+  if (kind === 'time') {
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - r * 0.62); ctx.moveTo(cx, cy); ctx.lineTo(cx + r * 0.5, cy + r * 0.22); ctx.stroke();
+  } else if (kind === 'dash') {
+    const raw = [[0.15,-1],[-0.62,0.12],[-0.08,0.12],[-0.25,1],[0.62,-0.22],[0.08,-0.22]];
+    ctx.beginPath(); raw.forEach((p, i) => { const X = cx + p[0] * r, Y = cy + p[1] * r; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); ctx.fill();
+  } else if (kind === 'upgrade') {
+    ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); ctx.closePath(); ctx.fill();
+    const k = r * 0.42; ctx.fillStyle = '#080a1e';
+    ctx.beginPath(); ctx.moveTo(cx, cy - k); ctx.lineTo(cx + k, cy); ctx.lineTo(cx, cy + k); ctx.lineTo(cx - k, cy); ctx.closePath(); ctx.fill();
+  } else {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4; const rad = i % 2 ? r * 0.42 : r; const X = cx + Math.cos(a) * rad, Y = cy + Math.sin(a) * rad; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawQR(x, y, size, url) {
+  ctx.save();
+  rr(x, y, size, size, 20); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.strokeStyle = 'rgba(0,229,255,.82)'; ctx.lineWidth = 3; ctx.stroke();
+  try {
+    const q = qrcode(0, 'M'); q.addData(url || 'https://example.com'); q.make();
+    const n = q.getModuleCount();
+    const pad = Math.max(8, size * 0.07);
+    const cell = (size - pad * 2) / n;
+    ctx.fillStyle = '#0a081e';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(x + pad + c * cell, y + pad + r * cell, cell + 0.6, cell + 0.6);
+  } catch (e) {
+    ctx.fillStyle = '#333'; ctx.font = '20px sans-serif'; ctx.fillText('链接过长', x + 20, y + size / 2);
+  }
+  ctx.restore();
+}
+
+async function render() {
+  const t = TPL[document.getElementById('tpl').value];
+  const { W, H } = t;
+  cv.width = W; cv.height = H;
+  const title = document.getElementById('title').value.trim() || '零时协议';
+  const sub = document.getElementById('sub').value.trim() || 'ZERO HOUR : NEON ARENA';
+  const tag = document.getElementById('tag').value.trim();
+  const rows = document.getElementById('rows').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
+  const cta = document.getElementById('cta').value.trim();
+  const cta2 = document.getElementById('cta2').value.trim();
+  const url = document.getElementById('url').value.trim();
+
+  // 背景
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, 'rgb(' + C.bgTop.join(',') + ')'); bg.addColorStop(1, 'rgb(' + C.bgBot.join(',') + ')');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  glowCircle(W * 0.85, H * 0.1, 430, '255,46,126', 0.42);
+  glowCircle(W * 0.12, H * 0.7, 440, '0,229,255', 0.28);
+  glowCircle(W * 0.85, H * 0.88, 380, '0,229,255', 0.22);
+
+  // 霓虹网格
+  ctx.save(); ctx.strokeStyle = 'rgba(0,229,255,.12)'; ctx.lineWidth = 1;
+  const gy0 = t.heroH + 60;
+  for (let x = 0; x <= W; x += 72) { ctx.beginPath(); ctx.moveTo(x, gy0); ctx.lineTo(x, H); ctx.stroke(); }
+  let yy = gy0, st = 26;
+  while (yy < H) { ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke(); st = st * 1.18 + 2; yy += st; }
+  ctx.restore();
+
+  // 头图（实机截图），底部渐隐
+  try {
+    const img = await loadImg(document.getElementById('hero').value);
+    const inset = 12;
+    const sw = img.width - inset * 2, sh = img.height - inset * 2;
+    const scale = Math.max(W / sw, t.heroH / sh);
+    const dw = sw * scale, dh = sh * scale;
+    ctx.drawImage(img, inset, inset, sw, sh, (W - dw) / 2, (t.heroH - dh) / 2, dw, dh);
+    const fade = ctx.createLinearGradient(0, t.heroH * 0.42, 0, t.heroH);
+    fade.addColorStop(0, 'rgba(8,6,28,0)'); fade.addColorStop(1, 'rgba(8,6,28,1)');
+    ctx.fillStyle = fade; ctx.fillRect(0, t.heroH * 0.42, W, t.heroH * 0.58);
+    ctx.fillStyle = 'rgb(' + C.bgTop.join(',') + ')';
+    const fade2 = ctx.createLinearGradient(0, t.heroH, 0, t.heroH + 120);
+    fade2.addColorStop(0, 'rgba(10,6,38,1)'); fade2.addColorStop(1, 'rgba(10,6,38,0)');
+    ctx.fillStyle = fade2; ctx.fillRect(0, t.heroH - 1, W, 120);
+  } catch (e) {}
+
+  // 标题
+  ctx.save();
+  ctx.textBaseline = 'top';
+  ctx.font = '900 ' + t.titleSize + 'px "Microsoft YaHei","PingFang SC",sans-serif';
+  ctx.shadowColor = C.pink; ctx.shadowBlur = 26;
+  ctx.fillStyle = '#ffffff'; ctx.fillText(title, 68, t.titleY);
+  ctx.restore();
+
+  // 英文副标
+  ctx.save(); ctx.textBaseline = 'top';
+  ctx.font = '700 ' + t.subSize + 'px Consolas,"Courier New",monospace';
+  ctx.fillStyle = C.cyan; ctx.shadowColor = C.cyan; ctx.shadowBlur = 14;
+  spaced(sub, 72, t.subY, 5);
+  ctx.restore();
+
+  // 卖点胶囊 / 金色副题
+  let rowsY = t.rowsY;
+  if (t.pillY) {
+    ctx.save();
+    ctx.font = '800 30px "Microsoft YaHei","PingFang SC",sans-serif';
+    const tw = ctx.measureText(tag).width;
+    const w = Math.min(W - 140, tw + 64);
+    rr(72, t.pillY, w, 60, 30);
+    ctx.fillStyle = 'rgba(255,46,126,.20)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,46,126,.88)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = C.gold; ctx.textBaseline = 'middle'; ctx.fillText(tag, 100, t.pillY + 31);
+    ctx.restore();
+  } else if (tag) {
+    ctx.save(); ctx.textBaseline = 'top';
+    ctx.font = '800 27px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.fillStyle = C.gold;
+    ctx.fillText(tag, 68, 620); ctx.restore();
+  }
+
+  // 卖点列表
+  const colors = [C.cyan, C.pink, C.gold, C.green];
+  const kinds = ['time', 'dash', 'upgrade', 'gear'];
+  rows.forEach((txt, i) => {
+    const y = rowsY + i * t.rowGap;
+    const ic = t.icon;
+    const col = colors[i % 4];
+    ctx.save();
+    rr(72, y, ic, ic, 10);
+    ctx.fillStyle = col + '2e'; ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+    icon(72 + ic / 2, y + ic / 2, ic * 0.27, col, kinds[i % 4]);
+    ctx.font = '800 ' + t.rowSize + 'px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillStyle = '#f3f6ff'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, 72 + ic + 18, y + ic / 2 + 1);
+    ctx.restore();
+  });
+
+  // 底部面板 + 二维码（先画底板再画二维码，避免遮挡）
+  const [px0, py0, px1, py1] = t.panel;
+  const qs = py1 - py0 - 36;
+
+  if (t.story) {
+    // 9:16 模板：中间加一张实机小图 + 卖点标签
+    ctx.save();
+    rr(px0, py0, px1 - px0, py1 - py0, 26);
+    ctx.fillStyle = 'rgba(8,10,30,.90)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,229,255,.5)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+    drawQR(px1 - qs - 18, py0 + 18, qs, url);
+    try {
+      const shot = await loadImg('shots/02_arena.png');
+      ctx.save(); rr(72, 1160, 600, 338, 20); ctx.clip();
+      const s = Math.max(600 / shot.width, 338 / shot.height);
+      ctx.drawImage(shot, 72 + (600 - shot.width * s) / 2, 1160 + (338 - shot.height * s) / 2, shot.width * s, shot.height * s);
+      ctx.restore();
+      rr(72, 1160, 600, 338, 20); ctx.strokeStyle = 'rgba(0,229,255,.66)'; ctx.lineWidth = 2; ctx.stroke();
+    } catch (e) {}
+    ctx.save();
+    ctx.font = '800 38px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.fillStyle = '#fff'; ctx.textBaseline = 'top';
+    ctx.fillText(cta, 740, py1 - 68);
+    ctx.restore();
+    // 标签
+    const tags = ['子弹时间', '冲刺冲击波', '14 种构筑', '每日挑战'];
+    let tx = 72;
+    ctx.save(); ctx.textBaseline = 'middle';
+    tags.forEach(tg => {
+      ctx.font = '800 28px "Microsoft YaHei","PingFang SC",sans-serif';
+      const tw = ctx.measureText(tg).width + 52;
+      rr(tx, 1576, tw, 60, 12); ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#ebf0ff'; ctx.fillText(tg, tx + 26, 1607);
+      tx += tw + 18;
+    });
+    ctx.font = '400 30px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.fillStyle = '#d2dcf5'; ctx.textBaseline = 'top';
+    ctx.fillText('浏览器打开链接就能玩，无需下载、无需登录', 72, 1690);
+    ctx.font = '700 26px Consolas,monospace'; ctx.fillStyle = C.cyan;
+    ctx.fillText((url || '').replace(/^https?:\/\//, '').split('?')[0], 72, 1812);
+    ctx.restore();
+  } else {
+    ctx.save();
+    rr(px0, py0, px1 - px0, py1 - py0, 26);
+    ctx.fillStyle = 'rgba(8,10,30,.90)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,229,255,.5)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+    drawQR(px1 - qs - 18, py0 + 18, qs, url);
+    ctx.save();
+    ctx.textBaseline = 'top';
+    const ts = t.panelTitle;
+    ctx.font = '800 ' + ts + 'px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.fillStyle = '#fff';
+    ctx.fillText(cta, px0 + 30, py0 + (py1 - py0) * 0.16);
+    ctx.font = '700 22px Consolas,monospace'; ctx.fillStyle = C.cyan;
+    ctx.fillText(cta2, px0 + 30, py0 + (py1 - py0) * 0.16 + ts + 24);
+    ctx.restore();
+  }
+}
+
+let timer = null;
+function schedule() { clearTimeout(timer); timer = setTimeout(render, 120); }
+['tpl', 'hero', 'title', 'sub', 'tag', 'rows', 'cta', 'cta2', 'url'].forEach(id => {
+  document.getElementById(id).addEventListener('input', schedule);
+  document.getElementById(id).addEventListener('change', schedule);
+});
+document.getElementById('render').onclick = render;
+document.getElementById('download').onclick = () => {
+  const name = 'ZERO-HOUR-poster-' + document.getElementById('tpl').value + '-' + Date.now() + '.png';
+  const save = blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('已下载：' + name);
+  };
+  if (cv.toBlob) cv.toBlob(b => b ? save(b) : toast('生成失败，请点重新生成'), 'image/png');
+  else { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = name; a.click(); }
+};
+function toast(msg) {
+  const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+render();
+</script>
+</body>
+</html>
